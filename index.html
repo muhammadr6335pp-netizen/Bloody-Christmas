@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>BLOODY CHRISTMAS — Game Oleh M.R.F</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#05060d;font-family:"Courier New",ui-monospace,monospace;user-select:none;-webkit-user-select:none;touch-action:none;color:#f4ead5}
+#stage{position:absolute;width:480px;height:320px;transform-origin:0 0;overflow:hidden;background:#000}
+#game{display:block;width:480px;height:320px;image-rendering:pixelated}
+.hidden{display:none!important}
+button{font-family:inherit;font-weight:bold;font-size:12px;color:#fff3d6;background:#5a2320;border:2px solid #d9a441;box-shadow:0 2px 0 #2a0f0e;padding:5px 10px;cursor:pointer}
+button:hover,button:focus{background:#8a3129;outline:2px solid #ffe29a}
+button:disabled{opacity:.4;cursor:default}
+#hud{position:absolute;inset:0;pointer-events:none;font-size:10px;font-weight:bold;text-shadow:1px 1px 0 #000}
+#clock{position:absolute;left:5px;top:5px;background:rgba(10,8,20,.8);border:1px solid #d9a441;padding:3px 6px}
+#tasks{position:absolute;right:5px;top:5px;width:168px;background:rgba(10,8,20,.72);border:1px solid #d9a441;padding:4px 6px;line-height:1.35;font-size:9px}
+#tasks .done{color:#7fbf7f;text-decoration:line-through}
+#tasks h4{color:#ffd36b;font-size:10px}
+#bars{position:absolute;left:5px;top:34px}
+#stam{width:70px;height:6px;border:1px solid #fff;background:#222}
+#stam i{display:block;height:100%;background:#6fd0ff}
+#carry{margin-top:3px;color:#ffd36b}
+#prompt{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;background:rgba(10,8,20,.85);border:1px solid #ffd36b;padding:3px 8px}
+#toast{position:absolute;left:50%;top:62px;transform:translateX(-50%);width:270px;text-align:center;background:rgba(10,8,20,.85);padding:4px 8px;border-bottom:2px solid #b5443a;font-size:11px}
+#police{position:absolute;left:50%;top:5px;transform:translateX(-50%);font-size:16px;color:#8fd3ff}
+#dialog{position:absolute;left:8px;right:8px;bottom:8px;min-height:82px;background:rgba(18,12,24,.96);border:2px solid #d9a441;padding:8px 10px;font-size:12px;line-height:1.4;cursor:pointer;z-index:5}
+#dname{color:#ffd36b;font-weight:bold}
+#dnext{position:absolute;right:8px;bottom:4px;font-size:9px;color:#aaa}
+#modal{position:absolute;inset:0;background:rgba(3,3,10,.78);display:flex;align-items:center;justify-content:center;z-index:10}
+#box{max-width:440px;max-height:308px;overflow:auto;background:#1b1426;border:3px solid #d9a441;padding:10px 14px;font-size:11px;line-height:1.45;text-align:center;touch-action:pan-y}
+#box h2{color:#ffd36b;font-size:15px;margin-bottom:5px}
+#box p{margin:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:6px 0}
+.col{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:190px}
+.sel{background:#2f6b3a!important}
+#menu{position:absolute;inset:0;text-align:center;z-index:3}
+#title{margin-top:14px;font-size:36px;font-weight:bold;color:#ff4b42;letter-spacing:1px;text-shadow:2px 2px 0 #4a0808,-1px -1px 0 #fff3d6,0 0 12px #000;white-space:nowrap}
+#by{display:inline-block;margin-top:2px;font-size:14px;font-weight:bold;color:#fff3d6;background:rgba(10,8,20,.88);border:1px solid #d9a441;padding:2px 10px}
+#mbtns{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:5px;width:140px}
+#card{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:8;text-align:center;padding:20px}
+#card h1{color:#ff5a4f;font-size:30px}
+#card p{margin-top:8px;font-size:13px}
+#over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:10px;z-index:9;text-align:center}
+#over .panel{background:rgba(10,8,20,.9);border:2px solid #d9a441;padding:8px 12px;font-size:11px;line-height:1.4;max-width:440px}
+#over h1{font-size:20px;color:#ffd36b}
+#touch{position:fixed;inset:0;pointer-events:none;z-index:20}
+#joy{position:absolute;left:14px;bottom:18px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
+#knob{position:absolute;left:36px;top:36px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.4)}
+.tb{position:absolute;pointer-events:auto;border-radius:50%;width:54px;height:54px;background:rgba(120,40,35,.75);touch-action:none;padding:0}
+#tE{right:16px;bottom:64px;width:70px;height:70px;font-size:22px}
+#tR{right:94px;bottom:22px}
+#tI{right:94px;bottom:100px;width:46px;height:46px}
+#tP{right:18px;bottom:146px;width:40px;height:40px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="480" height="320"></canvas>
+  <div id="hud" class="hidden">
+    <div id="clock"></div>
+    <div id="bars"><div id="stam"><i></i></div><div id="carry"></div></div>
+    <div id="tasks"></div>
+    <div id="police" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+    <div id="prompt" class="hidden"></div>
+  </div>
+  <div id="menu">
+    <div id="title">BLOODY CHRISTMAS</div>
+    <div id="by">Game Oleh M.R.F</div>
+    <div id="mbtns">
+      <button data-m="new">Mulai Baru</button>
+      <button data-m="cont">Lanjutkan</button>
+      <button data-m="how">Cara Bermain</button>
+      <button data-m="set">Pengaturan</button>
+      <button data-m="cred">Kredit</button>
+    </div>
+  </div>
+  <div id="dialog" class="hidden"><div id="dname"></div><div id="dtext"></div><div id="dnext">E / ketuk ▶</div></div>
+  <div id="over" class="hidden"></div>
+  <div id="modal" class="hidden"><div id="box"></div></div>
+  <div id="card" class="hidden"></div>
+</div>
+<div id="touch" class="hidden">
+  <div id="joy"><div id="knob"></div></div>
+  <button class="tb" id="tE">E</button>
+  <button class="tb" id="tR">LARI</button>
+  <button class="tb" id="tI">TAS</button>
+  <button class="tb" id="tP">II</button>
+</div>
+
+<script>
+/* ===================== DATA: PETA ===================== */
+"use strict";
+const T = 32, MW = 30, MH = 24;
+const MAP = {
+  rooms: [
+    {x:1,y:1,w:28,h:4,f:'snow'}, {x:1,y:20,w:28,h:3,f:'road'},
+    {x:2,y:6,w:5,h:5,f:'toilet'}, {x:8,y:6,w:9,h:5,f:'concrete'},
+    {x:18,y:6,w:4,h:5,f:'cold'}, {x:23,y:6,w:5,h:5,f:'wood'},
+    {x:2,y:12,w:26,h:7,f:'store'}
+  ],
+  doors: [[4,11],[12,11],[10,5],[17,8],[25,11],[14,19],[15,19]],
+  windows: [3,4,5,6,8,9,10,11,18,19,20,22,23,24,26],
+  extraWalls: [[3,6],[5,6]],
+  /* id, x, y, lebar, tinggi, nama, padat, menghalangi pandangan */
+  objects: [
+    ['cooler',2,13,1,5,'Lemari Pendingin',1,1],
+    ['rakA',6,14,5,1,'Rak Camilan',1,1], ['rakB',6,16,5,1,'Rak Kaleng',1,1],
+    ['rakC',12,13,4,1,'Rak Natal',1,1], ['battery',11,14,1,1,'Rak Baterai',1,1],
+    ['note',16,16,1,1,'Catatan Dale',1,0], ['under',17,16,1,1,'Kolong Kasir',1,0],
+    ['cctv',18,16,1,1,'Monitor CCTV',1,0], ['register',19,16,1,1,'Mesin Kasir',1,0],
+    ['phone',20,16,1,1,'Telepon',1,0], ['jar',21,16,1,1,'Toples Permen',1,0],
+    ['radio',22,17,1,1,'Radio',1,0], ['bed',23,17,1,1,'Kasur Mochi',0,0], ['bowl',24,18,1,1,'Mangkuk Mochi',1,0],
+    ['machine',27,13,1,2,'Mesin Kopi & Cokelat',1,0], ['bin',23,12,1,1,'Tempat Sampah',1,0],
+    ['heater',27,17,1,1,'Pemanas',1,0], ['tree',2,18,1,1,'Pohon Natal',1,0],
+    ['stall',2,6,1,1,'Bilik Toilet',1,1], ['stall',4,6,1,1,'Bilik Toilet',1,1], ['stall',6,6,1,1,'Bilik Toilet',1,1],
+    ['sink',2,10,1,1,'Wastafel',1,0],
+    ['boxes',8,6,2,1,'Tumpukan Kardus',1,0], ['catfood',15,6,1,1,'Makanan Kucing',1,0],
+    ['panel',16,6,1,1,'Panel Listrik',1,0], ['rack',13,8,3,1,'Rak Gudang',1,1], ['bucket',16,10,1,1,'Ember Pel',1,0],
+    ['crates',21,6,1,2,'Peti Beku',1,1], ['table',20,8,1,1,'Meja Cold Storage',1,0],
+    ['desk',23,7,2,1,'Laci Meja Kantor',1,0], ['cb',27,6,1,1,'Radio CB',1,0], ['locker',27,9,1,1,'Lemari Kantor',1,0],
+    ['gas',3,2,1,1,'Jerigen Bensin',1,0], ['dumpster',20,2,2,1,'Bak Sampah',1,0],
+    ['car',3,21,2,1,'Mobil Tertimbun Salju',1,0], ['snowmobile',24,22,2,1,'Mobil Salju',1,0]
+  ]
+};
+const SCRAPS = [
+  {x:3,y:10,act:1,t:'"DAFTAR ANAK NAKAL, ditulis N. Graves. Dua belas tahun aku jadi Santa toko ini. Anak-anak duduk di pangkuanku. Lalu mereka membuangku."'},
+  {x:15,y:10,act:1,t:'"Nomor 1: Dale. Memecatku tanggal 24 Desember, pukul sepuluh malam, di depan semua pelanggan."'},
+  {x:22,y:3,act:2,t:'"Nomor 2: Mereka yang menertawakan mantelku. Aku menjahitnya sendiri. Aku ingat setiap tawa."'},
+  {x:5,y:22,act:3,t:'"Nomor 3: Siapa pun yang memakai celemekku. Ada pegawai malam baru. Namanya... Alex."'},
+  {x:23,y:10,act:4,t:'"Kalau daftar ini utuh, aku HARUS membacanya sampai habis. Selalu dua kali. Bahkan saat dingin. Bahkan saat pintu terbuka... atau tertutup."'}
+];
+const STAINS = {1:[[9,12],[17,18],[4,9]], 2:[[14,18],[14,17],[14,15],[12,12]]};
+const PATROL = [[3,8],[12,9],[9,7],[4,12],[12,12],[24,13],[17,18],[5,15],[14,22],[10,3],[25,12],[19,15],[8,18],[22,12]];
+const SPAWNS = [[14,22],[20,3],[9,9],[3,9],[25,13]];
+
+/* ===================== DATA: DIALOG & TUGAS ===================== */
+const NOTE = 'Alex, aku pulang duluan, badainya makin parah. Tugasmu: layani pelanggan, buat minuman pesanan, pel lantai, buang sampah, tata barang dari gudang, dan beri makan Mochi.\n\nP.S. Kunci kantor kusimpan di toples permen. Jangan tanya kenapa.\nP.P.S. Kalau ada laki-laki bernama Nick datang... jangan biarkan dia masuk. — Dale';
+const CUST = {
+  margaret:{name:'Margaret',pal:{body:'#8a5fa8',hair:'#e8e8ee',skin:'#f0c4a0',legs:'#4a3a5a'},items:[['Kue jahe',350],['Kue gula',225],['Susu segar',175]],pay:1000,drink:['Kecil','Cokelat','Marshmallow'],
+    greet:[['Margaret','Selamat malam, Nak! Aduh, hangatnya di sini. Aku butuh kue untuk cucu-cucuku.'],['Alex','Malam, Bu Margaret. Biar saya hitung.']],
+    order:[['Margaret','Satu lagi: cokelat panas KECIL pakai MARSHMALLOW. Lututku butuh yang manis.']],
+    bye:[['Margaret','Hmm, wanginya! Ini satu kue jahe untukmu. Selamat Natal, Alex. Peluk Mochi untukku.']]},
+  hank:{name:'Hank',pal:{body:'#b5443a',hair:'#3a2a1a',skin:'#d9a070',legs:'#2d3d66',cap:'#2f6b3a'},items:[['Donat',150],['Dendeng',475],['Koran',75]],pay:2000,drink:['Besar','Kopi','Tanpa tambahan'],
+    greet:[['Hank','Wuih! Jalan raya sudah putih semua. Trukku parkir dulu sampai badainya lewat.'],['Alex','Istirahat dulu saja, Pak.']],
+    order:[['Hank','Kopi BESAR, hitam, TANPA tambahan apa pun. Aku orangnya sederhana.']],
+    bye:[['Hank','Mantap. Hati-hati malam ini, Nak. Tadi di tikungan ada orang jalan kaki sendirian... pakai baju merah.']]},
+  tyler:{name:'Tyler',pal:{body:'#3d5560',hair:'#1c1c22',skin:'#e8b890',legs:'#222831',hood:'#2c4049'},items:[['Mi instan',125],['Permen mint',50],['Soda',150]],pay:500,
+    greet:[['Tyler','...Hai.'],['Alex','Hai, Tyler. Masih belum bisa tidur?'],['Tyler','Susah. Ada yang bersenandung di luar jendelaku.']],
+    bye:[['Tyler','Makasih. Kucingmu baik. Dia selalu tahu kalau ada yang datang.']]},
+  oldman:{name:'Pria Berjanggut',pal:{body:'#5b2a2a',hair:'#d8d4c8',skin:'#b89078',legs:'#1d1a1a',beard:'#d8d4c8',hood:'#3a1c1c'},items:[['Tali tambang',825],['Lakban',350]],pay:2000,
+    greet:[['Pria Berjanggut','...'],['Pria Berjanggut','Tali. Lakban. Untuk membungkus kado.'],['Alex','(Kado macam apa yang diikat pakai tali tambang?)']],
+    bye:[['Pria Berjanggut','Dale sudah pulang, ya? Sayang. Dulu aku yang berdiri di belakang meja itu... Celemeknya pas sekali di kamu.']]}
+};
+const TASKS = {
+  1:[['note','Baca Catatan Dale di kasir'],['margaret','Layani Margaret'],['cocoa','Cokelat panas Margaret'],['mop','Pel 3 noda (tahan E)'],['trash','Buang sampah ke bak belakang'],['stock','Tata 3 kardus dari gudang'],['feed','Beri makan Mochi'],['hank','Layani Hank'],['coffee','Kopi untuk Hank'],['tyler','Layani Tyler']],
+  2:[['radio','Periksa radio'],['boots','Pel jejak sepatu bot'],['stock2','Tata 2 kardus'],['gift','Periksa kado di dekat pintu'],['oldman','Layani pelanggan'],['trash2','Buang sampah']],
+  3:[['cctv','Periksa monitor CCTV'],['phonecall','Angkat telepon'],['news','Dengarkan berita di radio'],['calm','Buat cokelat panas untukmu'],['gift3','Buka kado berlabel "Alex"'],['mochi3','Lihat Mochi di pintu gudang'],['call','Telepon polisi']]
+};
+const ACTS = [null,
+  {name:'BABAK 1 — Malam yang Biasa',sub:'22:00. Malam Natal 1998, Frostvale, Alaska.',from:1320,to:1380},
+  {name:'BABAK 2 — Ada yang Janggal',sub:'23:00. Badai menebal. Jalanan kosong.',from:1380,to:1440},
+  {name:'BABAK 3 — Teror',sub:'00:00. Selamat Natal, Alex.',from:1440,to:1560},
+  {name:'BABAK 4 — Kejaran',sub:'02:00. Listrik padam. Dia sudah di sini.',from:1560,to:1800}];
+
+/* ===================== UTIL & PENYIMPANAN ===================== */
+const $ = s => document.querySelector(s);
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+const SET = Object.assign({music:60,sfx:70,text:45,shake:true,touch:'auto'}, store.get('bc_set')||{});
+let memorySave = null;
+const dist = (ax,ay,bx,by) => Math.hypot(ax-bx,ay-by);
+const clamp = (v,a,b) => v<a?a:v>b?b:v;
+const tc = n => n*T+16;
+const money = c => '$'+(c/100).toFixed(2);
+
+/* ===================== AUDIO ===================== */
+const Sound = {
+  ac:null, next:0, step:0, mode:'off', radioVol:1,
+  init(){
+    if(this.ac){ if(this.ac.state==='suspended') this.ac.resume(); return; }
+    const C = window.AudioContext||window.webkitAudioContext; if(!C) return;
+    const a = this.ac = new C();
+    this.mg = a.createGain(); this.mg.connect(a.destination);
+    this.sg = a.createGain(); this.sg.connect(a.destination);
+    this.noise = a.createBuffer(1,a.sampleRate*2,a.sampleRate);
+    const d = this.noise.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+    const src = a.createBufferSource(); src.buffer=this.noise; src.loop=true;
+    const lp = a.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=380;
+    this.wind = a.createGain(); this.wind.gain.value=.05;
+    src.connect(lp); lp.connect(this.wind); this.wind.connect(this.sg); src.start();
+    const h = a.createOscillator(); h.type='triangle'; h.frequency.value=58;
+    this.heat = a.createGain(); this.heat.gain.value=0; h.connect(this.heat); this.heat.connect(this.sg); h.start();
+    this.volumes(); this.next = a.currentTime;
+  },
+  volumes(){ if(!this.ac) return; this.mg.gain.value=SET.music/100*.5; this.sg.gain.value=SET.sfx/100; },
+  tone(f,dur,type='square',vol=.1,when=0,slide=0,out){
+    if(!this.ac) return; const a=this.ac, t=a.currentTime+when;
+    const o=a.createOscillator(), g=a.createGain(); o.type=type; o.frequency.setValueAtTime(f,t);
+    if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(20,f+slide),t+dur);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(Math.max(vol,.0002),t+.012); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(out||this.sg); o.start(t); o.stop(t+dur+.02);
+  },
+  hiss(dur,freq,vol,when=0,type='bandpass'){
+    if(!this.ac) return; const a=this.ac, t=a.currentTime+when;
+    const s=a.createBufferSource(); s.buffer=this.noise; const f=a.createBiquadFilter(); f.type=type; f.frequency.value=freq;
+    const g=a.createGain(); g.gain.setValueAtTime(Math.max(vol,.0002),t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    s.connect(f); f.connect(g); g.connect(this.sg); s.start(t,Math.random()); s.stop(t+dur+.02);
+  },
+  fx(n,v=1){
+    const t=(...a)=>this.tone(...a);
+    if(n==='beep') t(1200,.08,'square',.08);
+    else if(n==='ok'){t(660,.1,'square',.08);t(990,.18,'square',.08,.09);}
+    else if(n==='bad') t(180,.25,'sawtooth',.12);
+    else if(n==='pick'){t(520,.07,'triangle',.2);t(780,.1,'triangle',.2,.06);}
+    else if(n==='door'){this.hiss(.25,300,.25);t(90,.2,'sine',.2);}
+    else if(n==='step') this.hiss(.05,700,.05*v);
+    else if(n==='heavy'){t(70,.18,'sine',.5*v,0,-30);this.hiss(.1,200,.3*v);}
+    else if(n==='bells'){for(let i=0;i<6;i++){t(2100+(i%3)*260,.18,'sine',.09*v,i*.11);t(3150,.1,'sine',.04*v,i*.11);}}
+    else if(n==='ring'){for(let i=0;i<10;i++) t(i%2?1400:1750,.05,'square',.07,i*.05);}
+    else if(n==='meow'){t(750,.35,'sawtooth',.05,0,-300);}
+    else if(n==='purr'){for(let i=0;i<14;i++) t(55,.05,'sawtooth',.14,i*.06);}
+    else if(n==='cathiss') this.hiss(.9,5000,.25,0,'highpass');
+    else if(n==='static') this.hiss(1,2200,.14);
+    else if(n==='hum'){[55,58,55,51,53,48].forEach((m,i)=>t(440*Math.pow(2,(m-69)/12),.55,'triangle',.22*v,i*.5));}
+    else if(n==='down'){t(300,1.4,'sawtooth',.2,0,-270);this.hiss(.4,150,.6);}
+    else if(n==='siren'){for(let i=0;i<6;i++) t(i%2?950:700,.45,'square',.06,i*.45);}
+    else if(n==='catch'){t(120,1.2,'sawtooth',.3,0,-90);this.hiss(.6,400,.5);}
+    else if(n==='lock'){t(140,.15,'square',.3);this.hiss(.5,120,.7,.12);}
+    else if(n==='steam') this.hiss(1.1,3500,.08,0,'highpass');
+  },
+  /* lagu original "Lonceng di Jendela" */
+  melody:[76,0,79,76,72,0,74,76, 77,0,76,74,71,0,67,0, 74,0,77,74,71,0,72,74, 76,79,84,0,79,0,0,0, 81,0,79,77,76,0,72,0, 77,76,74,72,74,0,79,0, 76,0,74,72,69,0,71,74, 72,0,0,0,72,0,0,0],
+  bass:[48,43,43,48,41,38,43,48],
+  update(){
+    if(!this.ac) return; const a=this.ac;
+    if(this.next<a.currentTime) this.next=a.currentTime+.05;
+    while(this.next<a.currentTime+.25){
+      const m=this.mode, len = m==='eerie'?.42:.25;
+      if(m!=='off'){
+        const i = m==='loop' ? 8+(this.step%8) : this.step%this.melody.length;
+        const n=this.melody[i], w=this.next-a.currentTime, v=this.radioVol;
+        const hz=x=>440*Math.pow(2,(x-69)/12)*(m==='eerie'?.943+(Math.random()-.5)*.025:1);
+        if(n){ this.tone(hz(n),.5,'triangle',.22*v,w,0,this.mg); this.tone(hz(n)*2,.2,'sine',.05*v,w,0,this.mg); }
+        if(i%4===0) this.tone(hz(this.bass[Math.floor(i/8)]+(i%8?7:0)),.8,'sine',.2*v,w,0,this.mg);
+      }
+      this.step++; this.next+=len;
+    }
+  }
+};
+
+/* ===================== STATE ===================== */
+let S, mode='menu', player, custs=[], santa=null, mochi, target=null, clockT=0, actT=0, transT=0, shake=0, debugGod=false, caughtPending=false;
+function newState(act=1){
+  const s={act,done:{},scraps:[false,false,false,false,false],inv:{},flags:{},px:tc(19),py:tc(17),carry:null,boxes:['sereal','sup','hias'],stains:[],timeLeft:240};
+  for(let a=1;a<act&&a<4;a++) TASKS[a].forEach(t=>s.done[t[0]]=true);
+  if(act===2) s.boxes=['sup','sereal'];
+  if(act===1) addStains(s,1);
+  return s;
+}
+function addStains(s,a){ STAINS[a].forEach(p=>s.stains.push({x:p[0],y:p[1],amt:1,type:a===1?'stain':'boot'})); }
+function checkpoint(){
+  S.px=player.x; S.py=player.y;
+  memorySave=JSON.stringify(S); store.set('bc_save',memorySave);
+}
+function getSave(){ return store.get('bc_save')||memorySave; }
+function loadState(s){
+  S=s; player={x:S.px,y:S.py,dir:[0,1],anim:0,stam:1,tired:false,hidden:null,seen:false,stepT:0};
+  custs=[]; santa=null; actT=0; transT=0; caughtPending=false;
+  mochi={x:tc(23),y:tc(17),path:[],state:'sleep',t:0,sfx:3};
+  if(S.act===4) mochi.state='follow';
+  if(S.act===3&&S.done.gift3){ mochi.x=tc(12); mochi.y=tc(12); mochi.state='hiss'; }
+  D.q=[]; D.cur=null; $('#dialog').classList.add('hidden'); closeModal(); $('#over').classList.add('hidden'); $('#menu').classList.add('hidden'); $('#hud').classList.remove('hidden');
+  toastT=0; $('#toast').classList.add('hidden'); mode='play'; hudCache='';
+}
+function startGame(s){ loadState(s); showCard(ACTS[S.act].name,ACTS[S.act].sub); if(S.act===1&&!S.done.note) say([['Alex','Shift malam di North Star Mart. Cuma aku, pemanas yang berdengung, dan Mochi.'],['Alex','Dale meninggalkan catatan di meja kasir. Sebaiknya kubaca.']]); }
+function startAct(a){
+  S.act=a; transT=0; actT=0; custs=[]; S.stains=[]; S.carry=null;
+  if(a===2) S.boxes=['sup','sereal'];
+  if(a===4){ mochi.state='follow'; Sound.fx('down'); }
+  checkpoint();
+  showCard(ACTS[a].name,ACTS[a].sub,()=>{
+    if(a===2) say([['Radio','♪ ...lonceng kecil, jangan tidur dulu... lonceng kecil, jangan tidur dulu... ♪'],['Alex','Radionya macet? Bait itu sudah diputar tiga kali.']]);
+    if(a===3){ toast('Monitor CCTV di kasir berkedip-kedip.'); Sound.fx('static'); }
+    if(a===4) say([['Alex','Listriknya padam. Telepon mati. ...Itu bunyi lonceng di luar?'],['Alex','Senter ada di kolong meja kasir. Aku harus cari cara menghubungi polisi.']]);
+  });
+}
+
+/* ===================== DIALOG, TOAST, MODAL ===================== */
+const D={q:[],cur:null,i:0,n:0};
+function say(lines,cb){ D.q.push({lines,cb}); if(!D.cur) nextDialog(); }
+function nextDialog(){
+  D.cur=D.q.shift()||null; D.i=0; D.n=0;
+  $('#dialog').classList.toggle('hidden',!D.cur);
+  if(D.cur) drawDialog();
+}
+function drawDialog(){ const l=D.cur.lines[D.i]; $('#dname').textContent=l[0]; $('#dtext').textContent=l[1].slice(0,Math.floor(D.n)); $('#dtext').style.whiteSpace='pre-line'; }
+function advance(){
+  if(!D.cur||modalOpen||cardT>0) return;
+  const l=D.cur.lines[D.i];
+  if(D.n<l[1].length){ D.n=l[1].length; drawDialog(); return; }
+  D.i++; D.n=0;
+  if(D.i>=D.cur.lines.length){ const cb=D.cur.cb; D.cur=null; $('#dialog').classList.add('hidden'); if(cb) cb(); if(!D.cur) nextDialog(); }
+  else drawDialog();
+}
+let toastT=0;
+function toast(t,d=3.2){ const e=$('#toast'); e.textContent=t; e.classList.remove('hidden'); toastT=d; }
+let modalOpen=false, modalClose=null;
+function modal(html,onClose){
+  modalOpen=true; modalClose=onClose===undefined?closeModal:onClose;
+  $('#box').innerHTML=html; $('#modal').classList.remove('hidden'); clearInput();
+  return $('#box');
+}
+function closeModal(){ modalOpen=false; modalClose=null; $('#modal').classList.add('hidden'); $('#box').innerHTML=''; }
+function btn(parent,label,fn,cls){ const b=document.createElement('button'); b.textContent=label; if(cls)b.className=cls; b.onclick=()=>{Sound.init();fn(b);}; parent.appendChild(b); return b; }
+function row(parent,cls='row'){ const d=document.createElement('div'); d.className=cls; parent.appendChild(d); return d; }
+let cardT=0, cardCb=null;
+function showCard(h,p,cb){ cardT=2.8; cardCb=cb||null; const c=$('#card'); c.innerHTML='<h1></h1><p></p>'; c.querySelector('h1').textContent=h; c.querySelector('p').textContent=p; c.classList.remove('hidden'); clearInput(); }
+
+/* ===================== MENU & PANEL ===================== */
+function showMenu(){
+  mode='menu'; closeModal(); D.q=[]; D.cur=null; cardT=0;
+  ['#dialog','#hud','#over','#card'].forEach(s=>$(s).classList.add('hidden'));
+  $('#menu').classList.remove('hidden');
+  $('[data-m=cont]').disabled=!getSave();
+}
+function howTo(back){
+  const b=modal('<h2>Cara Bermain</h2><p><b>WASD / Panah</b>: jalan · <b>Shift</b>: lari (stamina terbatas)<br><b>E</b>: interaksi / lanjut dialog · <b>I</b>: inventaris · <b>Esc</b>: jeda<br>HP: joystick dan tombol di layar.</p><p>Selesaikan tugas di kanan atas. Jam hanya maju jika tugas selesai.<br>Saat dikejar, sembunyi di <b>kolong kasir</b>, <b>bilik toilet</b>, atau <b>balik rak gudang</b>. Jangan sampai terlihat saat masuk!</p><p>Cari <b>5 sobekan kertas</b> berkilau. Ada tiga akhir cerita.</p>',back);
+  btn(row(b),'Kembali',back||closeModal);
+}
+function settings(back){
+  const b=modal('<h2>Pengaturan</h2>',back);
+  const slider=(label,key,min,max)=>{ const p=document.createElement('p'); p.textContent=label+' '; const i=document.createElement('input'); i.type='range'; i.min=min; i.max=max; i.value=SET[key]; i.style.verticalAlign='middle'; i.oninput=()=>{SET[key]=+i.value;Sound.init();Sound.volumes();store.set('bc_set',SET);}; p.appendChild(i); b.appendChild(p); };
+  slider('Musik','music',0,100); slider('Efek suara','sfx',0,100); slider('Kecepatan teks','text',15,120);
+  const r=row(b);
+  btn(r,'Getaran layar: '+(SET.shake?'Ya':'Tidak'),x=>{SET.shake=!SET.shake;x.textContent='Getaran layar: '+(SET.shake?'Ya':'Tidak');store.set('bc_set',SET);});
+  const lab={auto:'Otomatis',on:'Tampil',off:'Sembunyi'};
+  btn(r,'Tombol sentuh: '+lab[SET.touch],x=>{SET.touch={auto:'on',on:'off',off:'auto'}[SET.touch];x.textContent='Tombol sentuh: '+lab[SET.touch];store.set('bc_set',SET);fit();});
+  btn(row(b),'Kembali',back||closeModal);
+}
+function credits(){
+  const e=store.get('bc_end')||{};
+  const b=modal('<h2>Kredit</h2><p><b>BLOODY CHRISTMAS</b><br>Game Oleh M.R.F</p><p>Cerita, karakter, pixel art, dan lagu "Lonceng di Jendela" dibuat khusus untuk game ini.</p><p>Akhir ditemukan: Kabur '+(e.kabur?'★':'☆')+' · Fajar '+(e.fajar?'★':'☆')+' · Natal Terakhir '+(e.natal?'★':'☆')+'</p>');
+  btn(row(b),'Kembali',closeModal);
+}
+document.querySelectorAll('#mbtns button').forEach(el=>el.onclick=()=>{
+  Sound.init(); el.blur(); const m=el.dataset.m;
+  if(m==='new'){
+    if(getSave()){ const b=modal('<h2>Mulai Baru?</h2><p>Simpanan lama akan tertimpa.</p>'); const r=row(b); btn(r,'Ya, mulai',()=>{closeModal();fresh();}); btn(r,'Batal',closeModal); }
+    else fresh();
+  } else if(m==='cont'){ const s=getSave(); if(s){ try{ startGame(JSON.parse(s)); }catch(e){ fresh(); } } }
+  else if(m==='how') howTo(); else if(m==='set') settings(); else credits();
+});
+function fresh(){ const s=newState(1); loadState(s); checkpoint(); startGame(s); }
+function pauseMenu(){
+  if(mode!=='play') return;
+  const b=modal('<h2>Jeda</h2>'); const c=row(b,'col');
+  btn(c,'Lanjutkan',closeModal);
+  btn(c,'Cara Bermain',()=>howTo(pauseMenu));
+  btn(c,'Pengaturan',()=>settings(pauseMenu));
+  btn(c,'Ulangi dari Checkpoint',()=>{closeModal();const s=getSave();if(s) startGame(JSON.parse(s));});
+  btn(c,'Menu Utama',showMenu);
+}
+function inventory(){
+  if(mode!=='play'||D.cur||cardT>0) return;
+  const names={flashlight:'🔦 Senter',officeKey:'🔑 Kunci kantor',fuse:'⚡ Sekring',battery:'🔋 Baterai',snowKey:'🗝 Kunci mobil salju',gas:'⛽ Jerigen bensin'};
+  const items=Object.keys(names).filter(k=>S.inv[k]).map(k=>names[k]);
+  const n=S.scraps.filter(Boolean).length;
+  const b=modal('<h2>Inventaris</h2><p>'+(items.join(' · ')||'(belum ada barang)')+'</p><p><b>Sobekan Daftar Anak Nakal: '+n+'/5</b></p>'+SCRAPS.map((s,i)=>S.scraps[i]?'<p style="text-align:left">'+(i+1)+'. '+s.t+'</p>':'').join(''));
+  const r=row(b);
+  if(S.done.note) btn(r,'Baca Catatan Dale',()=>{const x=modal('<h2>Catatan Dale</h2><p style="white-space:pre-line;text-align:left">'+NOTE+'</p>');btn(row(x),'Tutup',closeModal);});
+  btn(r,'Tutup',closeModal);
+}
+function debugMenu(){
+  const b=modal('<h2>Mode Debug (F2)</h2>');
+  const r=row(b); [1,2,3,4].forEach(a=>btn(r,'Babak '+a,()=>{const s=newState(a);loadState(s);checkpoint();startGame(s);}));
+  if(mode!=='play'){ btn(row(b),'Tutup',closeModal); return; }
+  const r2=row(b);
+  btn(r2,'5 Sobekan',()=>{S.scraps=[true,true,true,true,true];toast('Semua sobekan didapat');closeModal();});
+  btn(r2,'Semua barang',()=>{Object.assign(S.inv,{flashlight:true,officeKey:true,fuse:true,battery:true,snowKey:true,gas:true});closeModal();});
+  btn(r2,'Sisa polisi 10 dtk',()=>{if(S.flags.police)S.timeLeft=10;else toast('Panggil polisi dulu');closeModal();});
+  btn(r2,'Kebal: '+(debugGod?'Ya':'Tidak'),x=>{debugGod=!debugGod;x.textContent='Kebal: '+(debugGod?'Ya':'Tidak');});
+  btn(row(b),'Tutup',closeModal);
+}
+
+/* ===================== INPUT & SENTUH ===================== */
+const keys={}; const joy={x:0,y:0}; let touchRun=false, touchE=false, touched=false;
+function clearInput(){ for(const k in keys) keys[k]=false; touchE=false; touchRun=false; joy.x=joy.y=0; const k=document.getElementById('knob'); if(k) k.style.transform=''; }
+/* tombol sentuh hanya tampil saat bermain agar tidak menutupi menu, panel, dan dialog */
+function syncTouch(){
+  const show=touchVisible()&&mode==='play'&&!modalOpen&&cardT<=0;
+  $('#touch').classList.toggle('hidden',!show);
+  $('#joy').classList.toggle('hidden',!!D.cur); $('#tR').classList.toggle('hidden',!!D.cur); $('#tI').classList.toggle('hidden',!!D.cur);
+}
+addEventListener('keydown',e=>{
+  if(e.code==='F2'){ e.preventDefault(); Sound.init(); debugMenu(); return; }
+  if(e.code==='Escape'){ e.preventDefault(); if(modalOpen){ if(modalClose) modalClose(); } else pauseMenu(); return; }
+  if(modalOpen) { if(e.code==='KeyI'&&mode==='play') closeModal(); return; }
+  if(mode!=='play') return;
+  if(e.code.startsWith('Arrow')||e.code==='Space') e.preventDefault();
+  keys[e.code]=true;
+  if(e.repeat) return;
+  if(D.cur){ if(['KeyE','Space','Enter'].includes(e.code)){ e.preventDefault(); advance(); } return; }
+  if(e.code==='KeyE') interact();
+  if(e.code==='KeyI') inventory();
+});
+addEventListener('keyup',e=>keys[e.code]=false);
+addEventListener('blur',clearInput);
+addEventListener('contextmenu',e=>e.preventDefault());
+$('#dialog').addEventListener('click',()=>{Sound.init();advance();});
+(function(){
+  const j=$('#joy'), k=$('#knob'); let id=null;
+  const move=e=>{ const r=j.getBoundingClientRect(); let x=(e.clientX-r.left-r.width/2)/40, y=(e.clientY-r.top-r.height/2)/40; const l=Math.hypot(x,y); if(l>1){x/=l;y/=l;} joy.x=x; joy.y=y; k.style.transform=`translate(${x*36}px,${y*36}px)`; };
+  const end=e=>{ if(e.pointerId!==id) return; id=null; joy.x=joy.y=0; k.style.transform=''; };
+  j.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;try{j.setPointerCapture(id);}catch(_){}move(e);});
+  j.addEventListener('pointermove',e=>{if(e.pointerId===id)move(e);});
+  j.addEventListener('pointerup',end); j.addEventListener('pointercancel',end); j.addEventListener('lostpointercapture',end);
+  const hold=(el,down,up)=>{ el.addEventListener('pointerdown',e=>{e.preventDefault();Sound.init();try{el.setPointerCapture(e.pointerId);}catch(_){}down();}); ['pointerup','pointercancel','lostpointercapture'].forEach(n=>el.addEventListener(n,()=>up&&up())); };
+  hold($('#tE'),()=>{ if(modalOpen||mode!=='play') return; if(D.cur) advance(); else { touchE=true; interact(); } },()=>touchE=false);
+  hold($('#tR'),()=>touchRun=true,()=>touchRun=false);
+  hold($('#tI'),()=>{ if(modalOpen) closeModal(); else inventory(); });
+  hold($('#tP'),()=>{ if(modalOpen){ if(modalClose) modalClose(); } else pauseMenu(); });
+})();
+function touchVisible(){ return SET.touch==='on'||(SET.touch==='auto'&&(touched||navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches)); }
+function fit(){
+  const w=innerWidth,h=innerHeight,tv=touchVisible(),portrait=h>w;
+  const s=Math.max(.3,Math.min(w/480,(tv&&portrait?h-200:h)/320));
+  const st=$('#stage'); st.style.transform=`scale(${s})`;
+  st.style.left=(w-480*s)/2+'px'; st.style.top=(tv&&portrait?Math.max(0,(h-200-320*s)/2):(h-320*s)/2)+'px';
+}
+addEventListener('resize',fit);
+addEventListener('touchstart',()=>{ Sound.init(); if(!touched){touched=true;fit();} },{passive:true});
+addEventListener('pointerdown',()=>Sound.init());
+
+/* ===================== PETA, TABRAKAN, A* ===================== */
+const floor=[], wall=[];
+for(let y=0;y<MH;y++){ floor.push(Array(MW).fill(null)); wall.push(Array(MW).fill(true)); }
+MAP.rooms.forEach(r=>{ for(let y=r.y;y<r.y+r.h;y++) for(let x=r.x;x<r.x+r.w;x++){ floor[y][x]=r.f; wall[y][x]=false; } });
+MAP.doors.forEach(([x,y])=>{ floor[y][x]='door'; wall[y][x]=false; });
+MAP.extraWalls.forEach(([x,y])=>wall[y][x]=true);
+const OBJ=MAP.objects.map(o=>({id:o[0],x:o[1],y:o[2],w:o[3],h:o[4],name:o[5],solid:!!o[6],opaque:!!o[7]}));
+const solidObj=Array.from({length:MH},()=>Array(MW).fill(null));
+OBJ.forEach(o=>{ if(o.solid) for(let y=o.y;y<o.y+o.h;y++) for(let x=o.x;x<o.x+o.w;x++) solidObj[y][x]=o; });
+function solid(x,y){
+  if(x<0||y<0||x>=MW||y>=MH||wall[y][x]||solidObj[y][x]) return true;
+  if(x===25&&y===11&&!(S&&S.flags.officeOpen)) return true;
+  if(x===17&&y===8&&S&&S.flags.coldLocked) return true;
+  return false;
+}
+function opaque(x,y){ if(x<0||y<0||x>=MW||y>=MH||wall[y][x]) return true; if(x===25&&y===11&&!S.flags.officeOpen) return true; const o=solidObj[y][x]; return !!(o&&o.opaque); }
+function los(ax,ay,bx,by){ const n=Math.ceil(dist(ax,ay,bx,by)/6); for(let i=1;i<n;i++){ const x=ax+(bx-ax)*i/n, y=ay+(by-ay)*i/n; if(opaque(Math.floor(x/T),Math.floor(y/T))) return false; } return true; }
+function astar(sx,sy,tx,ty){
+  if(solid(tx,ty)) return null;
+  const start=sy*MW+sx, goal=ty*MW+tx, g=new Map([[start,0]]), from=new Map(), open=[{k:start,f:0}], closed=new Set();
+  while(open.length){
+    let bi=0; for(let i=1;i<open.length;i++) if(open[i].f<open[bi].f) bi=i;
+    const k=open.splice(bi,1)[0].k; if(closed.has(k)) continue; closed.add(k);
+    if(k===goal){ const p=[]; let c=k; while(c!==undefined){ p.unshift([c%MW,Math.floor(c/MW)]); c=from.get(c); } return p; }
+    const x=k%MW,y=Math.floor(k/MW);
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const nx=x+dx,ny=y+dy; if(solid(nx,ny)) continue;
+      const nk=ny*MW+nx, ng=g.get(k)+1;
+      if(!g.has(nk)||ng<g.get(nk)){ g.set(nk,ng); from.set(nk,k); open.push({k:nk,f:ng+Math.abs(nx-tx)+Math.abs(ny-ty)}); }
+    }
+  }
+  return null;
+}
+function setPath(e,tx,ty){
+  const p=astar(Math.floor(e.x/T),Math.floor(e.y/T),tx,ty);
+  if(!p){ e.path=[]; return false; }
+  e.path=p.map(([x,y])=>[tc(x),tc(y)]);
+  if(e.path.length>1){ const [bx,by]=e.path[1]; if((Math.abs(e.x-bx)<1||Math.abs(e.y-by)<1)&&dist(e.x,e.y,bx,by)<=T) e.path.shift(); }
+  return true;
+}
+function follow(e,speed,dt){
+  let m=speed*dt;
+  while(m>0&&e.path.length){
+    const [tx,ty]=e.path[0], d=dist(e.x,e.y,tx,ty);
+    if(d>0) e.dir=Math.abs(tx-e.x)>Math.abs(ty-e.y)?[Math.sign(tx-e.x),0]:[0,Math.sign(ty-e.y)];
+    if(d<=m){ e.x=tx; e.y=ty; m-=d; e.path.shift(); }
+    else { e.x+=(tx-e.x)/d*m; e.y+=(ty-e.y)/d*m; m=0; }
+  }
+  e.anim=(e.anim||0)+dt*speed/14;
+  return e.path.length===0;
+}
+function blocked(x,y){ for(const dx of [-8,8]) for(const dy of [-6,6]) if(solid(Math.floor((x+dx)/T),Math.floor((y+dy)/T))) return true; return false; }
+
+/* ===================== TUGAS & INTERAKSI ===================== */
+function done(id){
+  if(S.done[id]) return;
+  S.done[id]=true; Sound.fx('ok');
+  const t=(TASKS[S.act]||[]).find(a=>a[0]===id); if(t) toast('✔ '+t[1]);
+}
+const chores=()=>['mop','trash','stock','feed'].filter(k=>S.done[k]).length;
+function visibleTasks(){
+  const d=S.done;
+  if(S.act===1) return TASKS[1].filter(([id])=>id==='note'||d.note&&(!['cocoa','hank','coffee','tyler'].includes(id)||(id==='cocoa'&&d.margaret)||(id==='hank'&&d.cocoa)||(id==='coffee'&&d.hank)||(id==='tyler'&&d.coffee)));
+  if(S.act===2) return TASKS[2].filter(([id])=>id==='radio'||(d.radio&&(id==='boots'||id==='stock2'))||(id==='gift'&&d.boots&&d.stock2)||(id==='oldman'&&d.gift)||(id==='trash2'&&d.oldman));
+  if(S.act===3){ const i=TASKS[3].findIndex(t=>!d[t[0]]); return i<0?TASKS[3]:TASKS[3].slice(0,i+1); }
+  return [];
+}
+function act4Steps(){
+  const i=S.inv,f=S.flags;
+  const st=[['Ambil senter (kolong kasir)',i.flashlight],['Kunci kantor (toples permen)',i.officeKey||f.officeOpen],['Sekring (laci kantor)',i.fuse||f.fuseIn],['Pasang sekring di gudang',f.fuseIn],['Baterai (rak toko)',i.battery||f.batteryIn],['Panggil polisi (radio CB)',f.police]];
+  if(f.police) st.push(['Bertahan sampai polisi datang',false]);
+  return st;
+}
+const trashActive=()=>(S.act===1&&S.done.note&&!S.done.trash)||(S.act===2&&S.done.oldman&&!S.done.trash2);
+const boxTask=()=>S.act===1&&S.done.note&&!S.done.stock?'stock':S.act===2&&S.done.radio&&!S.done.stock2?'stock2':null;
+const BOX={sereal:['rakA','Sereal → Rak Camilan'],sup:['rakB','Sup Kaleng → Rak Kaleng'],hias:['rakC','Hiasan → Rak Natal']};
+function interactables(){
+  const list=OBJ.filter(o=>!['bed','bucket','tree','car','crates'].includes(o.id)).slice();
+  list.push({id:'office',x:25,y:11,w:1,h:1,name:S.flags.officeOpen?'':'Pintu Kantor (terkunci)'},{id:'colddoor',x:17,y:8,w:1,h:1,name:'Pintu Cold Storage'});
+  S.stains.forEach(s=>list.push({id:'stain',ref:s,x:s.x,y:s.y,w:1,h:1,name:s.type==='boot'?'Jejak bot (tahan E)':'Noda (tahan E)',pri:1}));
+  SCRAPS.forEach((s,i)=>{ if(!S.scraps[i]&&S.act>=s.act) list.push({id:'scrap',i,x:s.x,y:s.y,w:1,h:1,name:'Sobekan kertas',pri:2}); });
+  if(S.act===2&&S.flags.gift&&!S.done.gift) list.push({id:'gift',x:13,y:18,w:1,h:1,name:'Kado tanpa pengirim'});
+  if(S.act===3&&S.done.calm&&!S.done.gift3) list.push({id:'gift3',x:20,y:15,w:1,h:1,name:'Kado untuk "Alex"'});
+  custs.forEach(c=>{ if(c.state==='wait') list.push({id:'register',x:(c.x-16)/T,y:(c.y-16)/T,w:1,h:1,name:CUST[c.id].name}); });
+  list.push({id:'mochi',x:(mochi.x-16)/T,y:(mochi.y-16)/T,w:1,h:1,name:'Elus Mochi',pri:-1});
+  return list.filter(o=>o.name);
+}
+function findTarget(){
+  const px=player.x, py=player.y-4, ax=px+player.dir[0]*16, ay=py+player.dir[1]*16;
+  let best=null,bs=1e9;
+  for(const o of interactables()){
+    const x0=o.x*T,y0=o.y*T,x1=x0+o.w*T,y1=y0+o.h*T;
+    const d=dist(px,py,clamp(px,x0,x1),clamp(py,y0,y1)); if(d>17) continue;
+    const s=dist(ax,ay,clamp(ax,x0+10,x1-10),clamp(ay,y0+10,y1-10))+d*.5-(o.pri||0)*8;
+    if(s<bs){ bs=s; best=o; }
+  }
+  return best;
+}
+function hide(o){
+  const sees=santa&&canSee();
+  player.hidden=o; player.seen=!!sees; Sound.fx('door');
+  toast(sees?'Dia MELIHATMU masuk!':'Kamu bersembunyi. Tekan E untuk keluar.');
+}
+function take(key,msg){ S.inv[key]=true; Sound.fx('pick'); toast(msg); checkpoint(); }
+function interact(){
+  if(mode!=='play'||modalOpen||D.cur||cardT>0) return;
+  if(player.hidden){ player.hidden=null; player.seen=false; Sound.fx('door'); return; }
+  const o=findTarget(); if(!o) return;
+  const d=S.done, act=S.act, c=S.carry, f=S.flags;
+  switch(o.id){
+  case 'note': say([['Catatan Dale',NOTE]],()=>{ if(act===1) done('note'); }); break;
+  case 'scrap': S.scraps[o.i]=true; Sound.fx('pick'); if(act===4) checkpoint(); say([['Sobekan '+S.scraps.filter(Boolean).length+'/5',SCRAPS[o.i].t]]); break;
+  case 'stain': break;
+  case 'mochi':
+    if(mochi.state==='hiss'&&act===3&&!d.mochi3){ Sound.fx('cathiss'); say([['Mochi','HSSSSHHH!'],['Alex','Kenapa, Mochi? Ada apa di gudang?'],['','Dari balik pintu gudang terdengar napas berat... lalu pintu belakang tertutup pelan.']],()=>done('mochi3')); }
+    else { Sound.fx(act>=3?'meow':'purr'); toast(act===4?'Mochi menempel di kakimu. Kalian akan baik-baik saja.':'Mochi mendengkur hangat.'); }
+    break;
+  case 'register': serve(); break;
+  case 'cooler': toast('Deretan soda dingin berdengung pelan.'); break;
+  case 'under':
+    if(act===4&&!S.inv.flashlight) take('flashlight','Senter didapat! Tekan E lagi untuk sembunyi di kolong.');
+    else if(act===4) hide(o); else toast('Kolong kasir: ada senter darurat dan permen karet lama.'); break;
+  case 'stall': case 'rack':
+    if(act===4) hide(o); else toast(o.id==='rack'?'Cukup lega untuk bersembunyi di balik rak ini.':'Bilik toilet. Bersih... kurang lebih.'); break;
+  case 'cctv':
+    if(act===3&&!d.cctv) cctv(); else if(act===4) toast('Layarnya mati.'); else toast('CCTV: parkiran kosong, hanya salju.'); break;
+  case 'phone':
+    if(act===3&&d.cctv&&!d.phonecall){ Sound.fx('bells'); say([['Alex','North Star Mart, selamat malam?'],['Telepon','...kring... kring... kring... (lonceng kereta salju)'],['Telepon','(seseorang bersenandung, sangat dekat)'],['Alex','Siapa ini?! ...Sambungannya putus.']],()=>done('phonecall')); }
+    else if(act===3&&d.mochi3&&!d.call){ Sound.fx('static'); say([['Alex','Aku telepon polisi sekarang. Halo? HALO?'],['','Tidak ada nada sambung. Kabel teleponnya sudah dipotong.'],['','Tik. Lampu mati.']],()=>done('call')); }
+    else toast(act===4?'Kabelnya putus. Telepon ini tak berguna.':'Nada sambung normal.'); break;
+  case 'radio':
+    if(act===2&&!d.radio){ Sound.fx('static'); say([['Radio','♪ lonceng kecil, jangan tidur dulu... ♪'],['Alex','Kuganti saluran... lagunya sama. Di semua saluran.']],()=>done('radio')); }
+    else if(act===3&&d.phonecall&&!d.news){ Sound.fx('static'); say([['Radio','...berita singkat. Seorang petugas pos dan seorang penjaga parkir dilaporkan hilang di Frostvale.'],['Radio','Saksi melihat pria bertubuh besar berkostum Santa membawa karung. Warga diminta mengunci pintu...'],['Alex','Pria berjanggut tadi...']],()=>done('news')); }
+    else toast(act===4?'Mati. Tidak ada listrik untuknya.':'♪ "Lonceng di Jendela" mengalun hangat. ♪'); break;
+  case 'jar':
+    if(act===4&&!S.inv.officeKey&&!f.officeOpen) take('officeKey','Di dasar toples permen: KUNCI KANTOR!');
+    else toast(act===4?'Tinggal permen.':'Permen tongkat warna merah putih. Manis.'); break;
+  case 'office':
+    if(S.inv.officeKey){ f.officeOpen=true; Sound.fx('door'); toast('Pintu kantor terbuka.'); checkpoint(); }
+    else toast('Terkunci. Di mana Dale menyimpan kuncinya? (Cek catatannya)'); break;
+  case 'desk':
+    if(act!==4) toast('Meja Dale.');
+    else if(!S.inv.flashlight) toast('Terlalu gelap untuk mencari. Butuh senter.');
+    else if(!S.inv.fuse&&!f.fuseIn) take('fuse','Sekring cadangan ada di laci!');
+    else toast('Laci sudah kosong.'); break;
+  case 'panel':
+    if(act===4&&!f.fuseIn){ if(S.inv.fuse){ f.fuseIn=true; S.inv.fuse=false; Sound.fx('lock'); toast('Sekring terpasang. Lampu darurat menyala redup!'); Sound.fx('ok'); checkpoint(); } else toast('Satu sekring hilang. Cadangan biasanya di laci kantor.'); }
+    else toast('Panel listrik. '+(f.fuseIn?'Sekring terpasang.':'Semua normal.')); break;
+  case 'battery':
+    if(act===4&&!S.inv.battery&&!f.batteryIn) take('battery','Baterai besar untuk radio CB diambil.'); else toast('Baterai berbagai ukuran.'); break;
+  case 'cb':
+    if(act!==4){ toast('Radio CB lama. Baterainya kosong.'); break; }
+    if(f.police){ say([['Polisi','Tetap bersembunyi, Nak. Kami sedang menembus salju!']]); break; }
+    if(!f.batteryIn){ if(!S.inv.battery){ toast('Radio CB butuh baterai (ada di rak toko).'); break; } f.batteryIn=true; S.inv.battery=false; Sound.fx('pick'); checkpoint(); }
+    if(!f.fuseIn){ toast('Antenanya butuh listrik. Pasang sekring di panel gudang.'); break; }
+    Sound.fx('static'); say([['Alex','Ada orang?! Ini North Star Mart! Ada penyusup berkostum Santa!'],['Polisi','Diterima. Jalan tertutup salju. Bertahanlah EMPAT MENIT. Jangan sampai dia menemukanmu.']],()=>{ f.police=true; S.timeLeft=240; checkpoint(); }); break;
+  case 'locker':
+    if(act===4&&!S.inv.snowKey) take('snowKey','Kunci mobil salju! Butuh juga bensin (area belakang).'); else toast('Lemari berisi mantel Dale.'); break;
+  case 'gas':
+    if(act===4&&!S.inv.gas) take('gas','Jerigen bensin didapat.'); else toast(act===4?'Rak jerigen sudah kosong.':'Jerigen bensin untuk mobil salju.'); break;
+  case 'snowmobile':
+    if(act!==4) toast('Mobil salju Dale. Tangkinya kosong.');
+    else if(S.inv.snowKey&&S.inv.gas) say([['Alex','Bensin masuk. Kunci masuk. Mochi, pegangan!']],()=>ending('kabur'));
+    else toast('Butuh: '+[!S.inv.snowKey&&'kunci (lemari kantor)',!S.inv.gas&&'bensin (area belakang)'].filter(Boolean).join(' + ')); break;
+  case 'table': {
+    const n=S.scraps.filter(Boolean).length;
+    if(act!==4) toast('Meja baja dingin.');
+    else if(n<5) toast('Kalau Daftar-nya lengkap, mungkin bisa jadi umpan. ('+n+'/5)');
+    else { Sound.fx('bells'); say([['Alex','Kususun daftarnya di meja... lalu kubunyikan lonceng ini.'],['Alex','Sekarang KELUAR! Saat dia sibuk membaca, kunci pintunya dari gudang.']],()=>{ f.bait=true; f.lure=true; if(!santa) spawnSanta(); santa.state='PANCING'; santa.t=0; santa.wait=2.5; santa.path=[]; }); }
+    break; }
+  case 'colddoor':
+    if(act===4&&f.bait){
+      if(player.x>17*T){ toast('Kunci dari LUAR (sisi gudang).'); }
+      else if(santa&&santa.x>=18*T&&santa.x<22*T&&santa.y>=6*T&&santa.y<11*T){ f.coldLocked=true; santa.path=[]; santa.state='TERKUNCI'; Sound.fx('lock'); say([['','KLAK! Palang baja turun.'],['Santa','...Alex. Namamu... belum kucoret...']],()=>ending('natal')); }
+      else toast('Tunggu sampai dia masuk ke dalam.');
+    } else toast('Pintu baja. Bisa dipalang dari sisi gudang.'); break;
+  case 'boxes': {
+    const t=boxTask();
+    if(!t) toast('Kardus stok. Belum perlu ditata.');
+    else if(c) toast('Tanganmu penuh.');
+    else { S.carry={type:'box',kind:S.boxes[0]}; Sound.fx('pick'); toast(BOX[S.boxes[0]][1]); }
+    break; }
+  case 'rakA': case 'rakB': case 'rakC':
+    if(c&&c.type==='box'){
+      if(BOX[c.kind][0]===o.id){ S.carry=null; S.boxes.shift(); Sound.fx('pick'); const t=boxTask(); if(!S.boxes.length&&t) done(t); else toast('Tertata! Sisa '+S.boxes.length+' kardus.'); }
+      else { Sound.fx('bad'); toast('Bukan raknya. '+BOX[c.kind][1]); }
+    } else toast(o.name+'.'); break;
+  case 'catfood':
+    if(S.done.note&&act===1&&!d.feed){ if(c) toast('Tanganmu penuh.'); else { S.carry={type:'food'}; Sound.fx('pick'); toast('Makanan Mochi. Bawa ke mangkuknya di dekat kasir.'); } }
+    else toast('Sekantong "Ikan Renyah" favorit Mochi.'); break;
+  case 'bowl':
+    if(c&&c.type==='food'){ S.carry=null; done('feed'); mochi.state='eat'; mochi.t=4; setPath(mochi,23,18); Sound.fx('meow'); }
+    else toast(d.feed?'Mangkuk Mochi.':'Mangkuknya kosong. Makanan kucing ada di gudang.'); break;
+  case 'bin':
+    if(trashActive()){ if(c) toast('Tanganmu penuh.'); else { S.carry={type:'trash'}; Sound.fx('pick'); toast('Bawa ke bak sampah belakang (lewat gudang).'); } }
+    else toast('Tempat sampah.'); break;
+  case 'dumpster':
+    if(c&&c.type==='trash'){ S.carry=null; Sound.fx('door'); done(act===1?'trash':'trash2'); if(act===2) say([['Alex','Ada jejak bot besar mengelilingi bak sampah... Masih baru.']]); }
+    else toast('Bak sampah besar, tertutup salju.'); break;
+  case 'machine':
+    if(c) toast('Tanganmu penuh.');
+    else if(act===1&&d.margaret&&!d.cocoa) brew('margaret');
+    else if(act===1&&d.hank&&!d.coffee) brew('hank');
+    else if(act===3&&d.news&&!d.calm) brew('self');
+    else toast(act===4?'Mesinnya mati.':'Uap harum cokelat mengepul. Belum ada pesanan.'); break;
+  case 'heater': toast(act===4?'Pemanasnya dingin.':'Hangat... pemanasnya berdengung nyaman.'); break;
+  case 'sink': toast('Airnya sedingin es.'); break;
+  case 'gift': Sound.fx('bells'); say([['','Kado merah kusam. Tidak ada nama pengirim.'],['','Isinya: sebuah lonceng kecil berkarat dan celemek North Star Mart yang sudah robek.']],()=>done('gift')); break;
+  case 'gift3': say([['','Label: "UNTUK ALEX. Kamu anak nakal."'],['','Di dalamnya fotomu malam ini, diambil dari luar jendela.']],()=>{ done('gift3'); mochi.state='walk'; setPath(mochi,12,12); Sound.fx('cathiss'); toast('Mochi mendesis ke arah gudang!'); }); break;
+  }
+}
+
+/* ===================== MINI-GAME ===================== */
+function serve(){
+  const c=custs.find(k=>k.state!=='out');
+  if(!c){ toast('Belum ada pelanggan.'); return; }
+  if(c.state!=='wait'){ toast('Pelanggan masih melihat-lihat.'); return; }
+  const C=CUST[c.id], paid=c.id;
+  if(!S.done[paid]){
+    if(!c.greeted){ c.greeted=true; say(C.greet,()=>cashGame(c.id)); } else cashGame(c.id);
+  } else if(C.drink){
+    const dk=c.id==='margaret'?'cocoa':'coffee';
+    if(S.carry&&S.carry.type==='drink'&&S.carry.who===c.id){ S.carry=null; say(C.bye,()=>{ done(dk); leave(c); }); }
+    else say(C.order);
+  }
+}
+function leave(c){ c.state='out'; if(!setPath(c,14,22)) c.path=[]; Sound.fx('door'); }
+function cashGame(id){
+  const C=CUST[id], total=C.items.reduce((a,i)=>a+i[1],0); let scanned=0, given=0;
+  const b=modal('<h2>Kasir: '+C.name+'</h2><p>Pindai semua barang.</p>');
+  const items=row(b), info=document.createElement('p'); b.appendChild(info);
+  const coins=row(b), acts=row(b); let sum=0;
+  C.items.forEach(([n,p])=>btn(items,n+' '+money(p),x=>{ x.disabled=true; x.textContent='✔ '+n; sum+=p; scanned++; Sound.fx('beep'); draw(); }));
+  const draw=()=>{
+    const all=scanned===C.items.length;
+    info.innerHTML='Total: <b>'+money(sum)+'</b>'+(all?'<br>Uang diterima: <b>'+money(C.pay)+'</b><br>Kembalian yang kamu siapkan: <b>'+money(given)+'</b>':'');
+    coins.classList.toggle('hidden',!all); acts.classList.toggle('hidden',!all);
+  };
+  [1000,500,100,50,25].forEach(v=>btn(coins,'+'+money(v),()=>{ given+=v; Sound.fx('pick'); draw(); }));
+  btn(acts,'Ulang',()=>{ given=0; draw(); });
+  btn(acts,'Serahkan',()=>{
+    if(given!==C.pay-total){ Sound.fx('bad'); info.innerHTML+='<br><span style="color:#ff8a80">Kembalian salah. Hitung lagi: uang diterima − total.</span>'; given=0; return; }
+    closeModal(); done(id);
+    const c=custs.find(k=>k.id===id); if(!c) return;
+    if(C.drink) say(C.order); else say(C.bye,()=>leave(c));
+  });
+  btn(row(b),'Tunda',closeModal);
+  draw();
+}
+function brew(who){
+  const order=who==='self'?['Besar','Cokelat','Krim']:CUST[who].drink;
+  const opts=[['Kecil','Besar'],['Kopi','Cokelat'],['Tanpa tambahan','Krim','Marshmallow']], pick=[null,null,null];
+  const b=modal('<h2>Sudut Minuman</h2><p>Pesanan '+(who==='self'?'(untukmu)':CUST[who].name)+': <b>'+order.join(' · ')+'</b></p>');
+  opts.forEach((list,i)=>{ const r=row(b); list.forEach(v=>btn(r,v,x=>{ pick[i]=v; r.querySelectorAll('button').forEach(y=>y.classList.remove('sel')); x.classList.add('sel'); Sound.fx('beep'); })); });
+  const msg=document.createElement('p'); b.appendChild(msg);
+  const r=row(b);
+  btn(r,'Seduh ☕',x=>{
+    if(pick.some((v,i)=>v!==order[i])){ Sound.fx('bad'); msg.textContent='Belum sesuai pesanan.'; return; }
+    x.disabled=true; msg.innerHTML='<span style="font-size:20px">♨ ♨ ♨</span><br>Menyeduh... aroma hangat memenuhi toko.'; Sound.fx('steam');
+    const token=S;
+    setTimeout(()=>{ if(S!==token||mode!=='play'||!x.isConnected) return; closeModal();
+      if(who==='self'){ say([['Alex','Hangat... Tenang. Cuma badai. Cuma orang iseng.'],['','Saat kamu menoleh, ada kado di depan meja kasir. Pintu depan tidak pernah berbunyi.']],()=>done('calm')); }
+      else { S.carry={type:'drink',who}; toast('Antar ke '+CUST[who].name+' di kasir.'); } },1200);
+  });
+  btn(r,'Batal',closeModal);
+}
+function cctv(){
+  const b=modal('<h2>CCTV — Parkiran 00:0'+(1+Math.floor(Math.random()*8))+'</h2>',null);
+  const cv=document.createElement('canvas'); cv.width=200; cv.height=120; cv.style.cssText='width:300px;height:180px;image-rendering:pixelated;border:2px solid #555'; b.appendChild(cv);
+  const g=cv.getContext('2d'); let n=0; Sound.fx('static');
+  const draw=()=>{
+    if(!cv.isConnected) return;
+    g.fillStyle='#1b241c'; g.fillRect(0,0,200,120); g.fillStyle='#8a9a8c'; g.fillRect(0,70,200,50);
+    g.fillStyle='#566658'; g.fillRect(15,75,50,20); g.fillRect(25,65,28,12);
+    g.fillStyle='#222'; g.fillRect(170,15,3,70); g.fillStyle='#cfe'; g.fillRect(166,12,11,5);
+    const s=1+Math.min(n,90)/120; g.save(); g.translate(120,94); g.scale(s,s); drawSanta(g,0,0,[0,1],0); g.restore();
+    g.fillStyle='rgba(80,255,120,.12)'; g.fillRect(0,0,200,120);
+    for(let i=0;i<260;i++){ g.fillStyle=Math.random()<.5?'#cdc':'#010'; g.fillRect(Math.random()*200,Math.random()*120,2,1); }
+    g.fillStyle='#000'; g.fillRect(0,(n*2)%120,200,2); n++;
+    if(n===100) Sound.fx('bells',.6);
+    requestAnimationFrame(draw);
+  }; draw();
+  const p=document.createElement('p'); p.textContent='Seseorang berkostum Santa berdiri diam di parkiran. Dia menatap kamera.'; b.appendChild(p);
+  const close=()=>{ closeModal(); done('cctv'); Sound.fx('ring'); say([['','KRIIING! KRIIING! Telepon kasir berdering.']]); };
+  modalClose=close; btn(row(b),'Matikan layar',close);
+}
+
+/* ===================== PELANGGAN, MOCHI, ALUR ===================== */
+function ensureCust(id){
+  if(custs.some(c=>c.state!=='out')) return;
+  const c={id,x:tc(14),y:tc(22),path:[],dir:[0,-1],state:'in',anim:0,greeted:false};
+  const browse={margaret:[13,15],hank:[5,12],tyler:[4,15],oldman:[12,15]}[id];
+  c.next=[19,15]; if(S.done[id]||!setPath(c,browse[0],browse[1])){ setPath(c,19,15); c.next=null; }
+  custs.push(c); Sound.fx('door'); toast('Pintu depan berbunyi: '+CUST[id].name+' datang.');
+}
+function updateCusts(dt){
+  for(const c of custs){
+    if(c.state==='wait') continue;
+    if(follow(c,c.id==='margaret'?48:62,dt)){
+      if(c.state==='out') c.gone=true;
+      else if(c.next){ setPath(c,c.next[0],c.next[1]); c.next=null; }
+      else { c.state='wait'; c.dir=[0,1]; toast(CUST[c.id].name+' menunggu di kasir.'); }
+    }
+  }
+  custs=custs.filter(c=>!c.gone);
+}
+function updateMochi(dt){
+  const m=mochi; m.t-=dt; m.sfx-=dt;
+  if(m.state==='walk'){ if(follow(m,70,dt)){ m.state='hiss'; } }
+  else if(m.state==='eat'){ follow(m,60,dt); if(m.t<=0){ m.state='follow'; m.t=25; } }
+  else if(m.state==='hiss'){ if(S.done.mochi3&&S.act===3) m.state='follow', m.t=999; else if(m.sfx<0){ Sound.fx('cathiss'); m.sfx=6; } }
+  else if(m.state==='follow'){
+    if(dist(m.x,m.y,player.x,player.y)>44){ if(!m.path.length||m.sfx<0){ setPath(m,Math.floor(player.x/T),Math.floor(player.y/T)); m.sfx=.5; } follow(m,S.act===4?105:72,dt); }
+    else m.path=[];
+    if(S.act<3&&m.t<=0){ m.state='home'; setPath(m,23,17); }
+  }
+  else if(m.state==='home'){ if(follow(m,50,dt)) m.state='sleep'; }
+}
+function director(dt){
+  const d=S.done, f=S.flags, a=S.act;
+  if(a===1){
+    if(d.note&&!d.cocoa) ensureCust('margaret');
+    else if(d.cocoa&&!d.coffee&&chores()>=1) ensureCust('hank');
+    else if(d.coffee&&!d.tyler&&chores()>=3) ensureCust('tyler');
+    if(!f.storm&&chores()>=2){ f.storm=true; say([['Radio','Peringatan badai untuk Frostvale: jalan ditutup sampai pagi. Tetap di dalam dan jaga kehangatan.'],['Alex','Berarti cuma aku dan Mochi. Tidak apa-apa.']]); }
+    if(!S.stains.length&&d.note) done('mop');
+  }
+  if(a===2){
+    if(d.radio&&!f.boots){ f.boots=true; addStains(S,2); say([['','Jejak sepatu bot besar, basah oleh salju, dari pintu depan ke arah gudang.'],['Alex','Aku tidak dengar pintu berbunyi...']]); }
+    if(f.boots&&!S.stains.length) done('boots');
+    if(d.boots&&d.stock2&&!f.gift){ f.gift=true; Sound.fx('bells',.5); toast('Ada kado di dekat pintu depan...'); }
+    if(d.gift&&!d.oldman) ensureCust('oldman');
+  }
+  if(a===3){
+    if(d.cctv&&!d.phonecall){ ringT-=dt; if(ringT<=0){ Sound.fx('ring'); ringT=2.5; } }
+    if(d.mochi3&&!d.call&&!f.hint){ f.hint=true; say([['Alex','Cukup. Aku harus telepon polisi.']]); }
+  }
+  if(a<4){
+    const all=TASKS[a].every(t=>d[t[0]]);
+    if(all&&!custs.some(c=>c.state!=='out')){ transT+=dt; if(transT>(a===3?.3:2.5)) startAct(a+1); }
+  }
+  if(a===4){
+    if(!santa&&(S.inv.flashlight||actT>(f.santaIn?3:14))){ const first=!f.santaIn; spawnSanta(); if(first) toast('GEMERINCING... Pintu depan terbuka. Dia datang.',4); }
+    if(f.police){
+      S.timeLeft-=dt;
+      const done60=Math.floor((240-S.timeLeft)/60);
+      if(done60>(f.mins||0)&&S.timeLeft>0){ f.mins=done60; toast(['','Satu menit berlalu. Tetap tenang.','"Kamu di mana, Alex~?" Dia makin marah.','Satu menit lagi! Sirene samar terdengar.'][done60]||''); if(done60===3) Sound.fx('siren'); if(!player.hidden) checkpoint(); }
+      if(S.timeLeft<=0){ Sound.fx('siren'); ending('fajar'); }
+    }
+  }
+}
+let ringT=0;
+
+/* ===================== SANTA (AI) ===================== */
+function spawnSanta(){
+  let best=SPAWNS[0];
+  if(S.flags.santaIn||dist(player.x,player.y,tc(14),tc(22))<150){
+    let bl=-1; for(const s of SPAWNS){ const p=astar(Math.floor(player.x/T),Math.floor(player.y/T),s[0],s[1]); if(p&&p.length>bl){bl=p.length;best=s;} }
+  }
+  S.flags.santaIn=true;
+  santa={x:tc(best[0]),y:tc(best[1]),path:[],dir:[0,-1],state:'MUNCUL',t:4,blind:6,think:0,stepT:0,bellT:0,humT:8,anim:0,last:null,lost:0};
+  Sound.fx('bells');
+}
+function canSee(){
+  const s=santa; if(!s||s.blind>0||s.state==='BACA'||s.state==='TERKUNCI') return false;
+  const d=dist(s.x,s.y,player.x,player.y); if(d>(S.flags.fuseIn||S.inv.flashlight?165:140)) return false;
+  const dot=((player.x-s.x)*s.dir[0]+(player.y-s.y)*s.dir[1])/(d||1);
+  if(d>52&&dot<0.15&&s.state!=='MENGEJAR') return false;
+  return los(s.x,s.y,player.x,player.y);
+}
+function goTo(tx,ty){ setPath(santa,tx,ty); }
+function updateSanta(dt){
+  const s=santa; if(!s) return;
+  const ptx=Math.floor(player.x/T), pty=Math.floor(player.y/T);
+  const dp=dist(s.x,s.y,player.x,player.y), vol=clamp(1-dp/420,.05,1);
+  s.blind-=dt; s.think-=dt;
+  s.bellT-=dt; if(s.bellT<=0){ Sound.fx('bells',vol*.8); s.bellT=s.state==='MENGEJAR'?1.4:5+Math.random()*3; }
+  s.humT-=dt; if(s.humT<=0){ if(s.state==='PATROLI'||s.state==='MENCARI') Sound.fx('hum',vol); s.humT=11+Math.random()*8; }
+  if(s.state==='TERKUNCI') return;
+  const sees=!player.hidden&&canSee();
+  if(sees&&s.state!=='MUNCUL'){
+    if(s.state!=='MENGEJAR'){ toast('DIA MELIHATMU! LARI!',1.6); Sound.fx('catch'); s.think=0; }
+    s.state='MENGEJAR'; s.last=[ptx,pty]; s.lost=0;
+  }
+  let speed=0;
+  if(s.state==='MUNCUL'){ s.t-=dt; if(s.t<=0){ s.state='PATROLI'; s.path=[]; } }
+  else if(s.state==='PATROLI'){
+    speed=58;
+    if(!s.path.length){ let p=PATROL[Math.floor(Math.random()*PATROL.length)];
+      if(Math.random()<.3&&s.blind<=0) p=[ptx,pty]; goTo(p[0],p[1]); }
+    const running=(keys.ShiftLeft||keys.ShiftRight||touchRun)&&player.moving;
+    if(running&&dp<150&&s.blind<=0){ s.state='MENCARI'; s.t=7; s.last=[ptx,pty]; goTo(ptx,pty); toast('Dia mendengar langkah larimu!',1.6); }
+  }
+  else if(s.state==='MENGEJAR'){
+    speed=88;
+    const tracking=sees||player.seen;
+    if(!sees) s.lost+=dt;
+    if(tracking){ s.last=[ptx,pty]; if(s.think<=0){ goTo(ptx,pty); s.think=.2; } if(s.path.length<=1) s.path=[[player.x,player.y]]; }
+    else {
+      if(s.lost<1&&!player.hidden){ s.last=[ptx,pty]; if(s.think<=0){ goTo(ptx,pty); s.think=.2; } }
+      else if(!s.path.length||s.lost>2.5){ s.state='MENCARI'; s.t=8; goTo(s.last[0],s.last[1]); }
+    }
+  }
+  else if(s.state==='MENCARI'){
+    speed=68; s.t-=dt;
+    if(!s.path.length&&s.think<=0){ s.think=1.1; const nx=s.last[0]+Math.floor(Math.random()*9)-4, ny=s.last[1]+Math.floor(Math.random()*7)-3; if(!solid(nx,ny)) goTo(nx,ny); }
+    if(s.t<=0){ s.state=S.flags.lure?'PANCING':'PATROLI'; s.path=[]; s.wait=0; }
+  }
+  else if(s.state==='PANCING'){
+    speed=76;
+    if(s.wait>0){ s.wait-=dt; speed=0; if(s.wait<=0) toast('Langkah berat menuju cold storage...'); }
+    else {
+      if(!s.path.length) goTo(19,8);
+      if(Math.floor(s.x/T)===19&&Math.floor(s.y/T)===8&&dist(s.x,s.y,tc(19),tc(8))<3){ s.state='BACA'; s.t=15; s.path=[]; s.dir=[1,0]; toast('Dia membaca daftarnya. SEKARANG kunci pintunya!',4); Sound.fx('hum',1); }
+    }
+  }
+  else if(s.state==='BACA'){ s.t-=dt; if(s.t<=0){ S.flags.lure=false; s.state='PATROLI'; s.blind=1; toast('Dia selesai membaca. Bunyikan lonceng di meja lagi.'); } }
+  if(speed){ follow(s,speed,dt); s.stepT-=dt; if(s.stepT<=0){ Sound.fx('heavy',vol*vol); s.stepT=38/speed; if(dp<110) shake=Math.max(shake,.12); } }
+  if(s.state!=='MUNCUL'&&dp<19&&(!player.hidden||player.seen)&&!debugGod&&los(s.x,s.y,player.x,player.y)) caught();
+}
+function caught(){
+  if(mode!=='play') return;
+  mode='caught'; Sound.fx('catch'); clearInput(); D.q=[]; D.cur=null; $('#dialog').classList.add('hidden'); closeModal(); $('#hud').classList.add('hidden');
+  const o=$('#over'); o.classList.remove('hidden');
+  o.innerHTML='<div class="panel"><h1>TERTANGKAP</h1><p>Karungnya menutup pandanganmu... lalu semuanya sunyi.</p></div>';
+  const r=row(o); btn(r,'Ulangi dari Checkpoint',()=>{ const s=getSave(); loadState(s?JSON.parse(s):newState(4)); toast('Checkpoint dimuat.'); }); btn(r,'Menu Utama',showMenu);
+}
+let endKind=null, endT=0;
+function ending(kind){
+  if(mode!=='play') return;
+  mode='ending'; endKind=kind; endT=0; clearInput(); D.q=[]; D.cur=null; $('#dialog').classList.add('hidden'); closeModal(); $('#hud').classList.add('hidden');
+  const e=store.get('bc_end')||{}; e[kind]=true; store.set('bc_end',e);
+  const txt={
+    kabur:['AKHIR: KABUR','Kamu melesat menembus badai dengan Mochi di dalam jaketmu. Di kaca spion, sosok merah berdiri di parkiran... melambai. Esok paginya toko itu kosong. Santa masih berkeliaran.'],
+    fajar:['AKHIR: FAJAR','Lampu biru-merah memecah salju tepat saat langit memucat. Polisi membawamu dan Mochi keluar. Toko sudah digeledah, tapi yang mereka temukan hanya topi miring di lantai. Kamu selamat.'],
+    natal:['AKHIR SEJATI: NATAL TERAKHIR','Di balik pintu baja, suara Nick Graves membaca daftarnya dua kali... lalu diam. Polisi membawanya pergi saat fajar. Dale datang pagi-pagi, menangis minta maaf. Kamu menyeduh cokelat panas, Mochi tidur di pangkuanmu. Daftar itu tidak akan pernah ditulis lagi.']}[kind];
+  const o=$('#over'); o.classList.remove('hidden');
+  o.innerHTML='<div class="panel"><h1>'+txt[0]+'</h1><p>'+txt[1]+'</p><p>Sobekan: '+S.scraps.filter(Boolean).length+'/5 · Game Oleh M.R.F</p></div>';
+  const r=row(o); btn(r,'Menu Utama',showMenu);
+}
+
+/* ===================== UPDATE ===================== */
+function update(dt){
+  clockT+=dt;
+  if(mode==='ending'){ endT+=dt; return; }
+  if(mode!=='play') return;
+  if(cardT>0){ if(!modalOpen){ cardT-=dt; if(cardT<=0){ $('#card').classList.add('hidden'); const c=cardCb; cardCb=null; if(c) c(); } } return; }
+  if(modalOpen) return;
+  if(toastT>0){ toastT-=dt; if(toastT<=0) $('#toast').classList.add('hidden'); }
+  shake=Math.max(0,shake-dt);
+  if(D.cur){ const l=D.cur.lines[D.i]; if(D.n<l[1].length){ D.n+=SET.text*dt; drawDialog(); } player.moving=false; return; }
+  actT+=dt;
+  let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x, dy=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+joy.y;
+  let len=Math.hypot(dx,dy); if(len<.25||player.hidden){ dx=dy=len=0; } else if(len>1){ dx/=len; dy/=len; }
+  const wantRun=(keys.ShiftLeft||keys.ShiftRight||touchRun)&&len>0;
+  const run=wantRun&&!player.tired&&player.stam>0;
+  if(run){ player.stam-=dt/4; if(player.stam<=0){ player.stam=0; player.tired=true; } }
+  else { player.stam=Math.min(1,player.stam+dt/(len?8:5)); if(player.stam>.35) player.tired=false; }
+  const sp=run?112:80; player.moving=len>0;
+  if(len){
+    player.dir=Math.abs(dx)>Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)];
+    const nx=player.x+dx*sp*dt, ny=player.y+dy*sp*dt;
+    if(!blocked(nx,player.y)) player.x=nx;
+    if(!blocked(player.x,ny)) player.y=ny;
+    player.anim+=dt*sp/12; player.stepT-=dt; if(player.stepT<=0){ Sound.fx('step',run?1.6:1); player.stepT=run?.24:.34; }
+  }
+  target=player.hidden?null:findTarget();
+  if(target&&target.id==='stain'&&(keys.KeyE||touchE)){
+    const s=target.ref; s.amt-=dt/1.8; if(Math.random()<dt*8) Sound.fx('step',2);
+    if(s.amt<=0){ S.stains.splice(S.stains.indexOf(s),1); Sound.fx('pick'); }
+  }
+  updateCusts(dt); updateMochi(dt); updateSanta(dt);
+  if(mode==='play'&&!D.cur) director(dt);
+}
+let hudCache='';
+function updateHud(){
+  if(mode!=='play') return;
+  const a=ACTS[S.act]; let frac;
+  if(S.act<4) frac=TASKS[S.act].filter(t=>S.done[t[0]]).length/TASKS[S.act].length;
+  else { const f=S.flags; const steps=[S.inv.flashlight,S.inv.officeKey||f.officeOpen,f.fuseIn,f.batteryIn,f.police].filter(Boolean).length; frac=steps*.075+(f.mins||0)*.156; }
+  const min=Math.floor(a.from+(a.to-a.from)*frac)%1440;
+  const clock=String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0');
+  let list;
+  if(S.act<4) list=visibleTasks().map(([id,t])=>{ if(!S.done[id]){ if(id==='hank'&&chores()<1) t+=' (selesaikan 1 tugas lain)'; if(id==='tyler'&&chores()<3) t+=' (selesaikan '+(3-chores())+' tugas lain)'; } return '<div class="'+(S.done[id]?'done':'')+'">• '+t+'</div>'; }).join('');
+  else {
+    list=act4Steps().map(([t,d])=>'<div class="'+(d?'done':'')+'">• '+t+'</div>').join('');
+    list+='<div style="color:#ffb3a8;margin-top:3px">Kabur: kunci '+(S.inv.snowKey?'✔':'✘')+' bensin '+(S.inv.gas?'✔':'✘')+'<br>Sobekan '+S.scraps.filter(Boolean).length+'/5'+(S.scraps.every(Boolean)?' → cold storage':'')+'</div>';
+  }
+  const c=S.carry;
+  const carry=c?'Membawa: '+(c.type==='box'?'Kardus ('+BOX[c.kind][1]+')':c.type==='trash'?'Kantong sampah':c.type==='food'?'Makanan kucing':'Minuman '+CUST[c.who].name):'';
+  const html=clock+'|'+S.act+'|'+list+'|'+carry;
+  if(html!==hudCache){ hudCache=html; $('#clock').textContent='🕒 '+clock+' · Babak '+S.act; $('#tasks').innerHTML='<h4>TUGAS</h4>'+list; $('#carry').textContent=carry; }
+  $('#stam i').style.width=(player.stam*100)+'%'; $('#stam i').style.background=player.tired?'#e66':'#6fd0ff';
+  const p=$('#prompt');
+  let pt=player.hidden?'[E] Keluar dari persembunyian':target?'[E] '+target.name:'';
+  if(D.cur||cardT>0) pt='';
+  p.classList.toggle('hidden',!pt); if(p.textContent!==pt) p.textContent=pt;
+  const pl=$('#police'); pl.classList.toggle('hidden',!S.flags.police);
+  if(S.flags.police){ const t=Math.max(0,Math.ceil(S.timeLeft)); pl.textContent='🚓 '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
+}
+function updateAudio(){
+  if(!Sound.ac) return;
+  let m='normal', v=1, heat=0;
+  if(mode==='menu') v=.8;
+  else if(mode==='play'){
+    m=S.act===1?'normal':S.act===2?'loop':S.act===3?'eerie':'off';
+    v=clamp(1.15-dist(player.x,player.y,tc(22),tc(17))/700,.25,1);
+    heat=S.act<4&&player.y>6*T&&player.y<19*T?.05:0;
+    Sound.wind.gain.value=(player.y<5*T||player.y>20*T)?.16:.04;
+  } else m=mode==='ending'&&endKind!=='kabur'?'normal':'off';
+  Sound.mode=m; Sound.radioVol=v; Sound.heat.gain.value=heat; Sound.update();
+}
+
+/* ===================== PIXEL ART ===================== */
+const cv=$('#game'), ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
+const R=(g,x,y,w,h,c)=>{ g.fillStyle=c; g.fillRect(Math.round(x),Math.round(y),w,h); };
+const hash=(x,y)=>((x*73856093)^(y*19349663))>>>0;
+const bg=document.createElement('canvas'); bg.width=MW*T; bg.height=MH*T;
+(function paint(){
+  const g=bg.getContext('2d');
+  for(let y=0;y<MH;y++) for(let x=0;x<MW;x++){
+    const X=x*T,Y=y*T,f=floor[y][x];
+    if(wall[y][x]){
+      if(y<5||y>19){ R(g,X,Y,T,T,'#a9bdd6'); R(g,X+4,Y+4,6,26,'#5a3d2a'); R(g,X+20,Y+4,6,26,'#5a3d2a'); R(g,X,Y+12,T,4,'#6b4a33'); R(g,X+3,Y+2,8,4,'#fff'); R(g,X+19,Y+2,8,4,'#fff'); continue; }
+      R(g,X,Y,T,T,'#3b2b33'); R(g,X+1,Y+1,30,30,'#4a3640');
+      if(y+1<MH&&!wall[y+1][x]){ R(g,X,Y+10,T,22,'#8c4a3c'); for(let r=0;r<3;r++) for(let k=0;k<2;k++) R(g,X+k*16+(r%2)*8,Y+11+r*7,1,6,'#6a332a'), R(g,X,Y+17+r*7,T,1,'#6a332a'); R(g,X,Y+9,T,2,'#d9a441'); }
+      continue;
+    }
+    const h=hash(x,y);
+    if(f==='store'){ R(g,X,Y,T,T,(x+y)%2?'#c9ae88':'#bfa27c'); R(g,X,Y,T,1,'#a88c68'); R(g,X,Y,1,T,'#a88c68'); }
+    else if(f==='toilet'){ for(let i=0;i<4;i++) R(g,X+(i%2)*16,Y+(i>>1)*16,16,16,(i===0||i===3)?'#b9d3d1':'#9fbdbd'); }
+    else if(f==='concrete'){ R(g,X,Y,T,T,'#77737a'); for(let i=0;i<6;i++) R(g,X+(h>>i*3)%30,Y+(h>>i*4)%30,2,2,'#65626a'); }
+    else if(f==='cold'){ R(g,X,Y,T,T,'#8fb6cc'); R(g,X+2,Y+2,28,28,'#a5cbdc'); R(g,X+6+h%10,Y+8,10,1,'#e8f8ff'); }
+    else if(f==='wood'){ for(let i=0;i<4;i++){ R(g,X,Y+i*8,T,8,i%2?'#8a5a38':'#96633e'); R(g,X+(h>>i)%28,Y+i*8,1,8,'#5e3a22'); } }
+    else if(f==='snow'){ R(g,X,Y,T,T,'#cfdcee'); for(let i=0;i<5;i++) R(g,X+(h>>i*3)%30,Y+(h>>i*5)%30,3,2,i%2?'#e9f1fc':'#b6c6de'); }
+    else if(f==='road'){ R(g,X,Y,T,T,'#535a6c'); for(let i=0;i<7;i++) R(g,X+(h>>i*3)%28,Y+(h>>i*4)%30,4,2,'#cfdcee'); if(x%4===0&&y>20) R(g,X,Y,3,T,'#b9a45a'); }
+    else if(f==='door'){ R(g,X,Y,T,T,'#6e4a32'); R(g,X,Y,3,T,'#d9a441'); R(g,X+29,Y,3,T,'#d9a441'); R(g,X+6,Y+12,20,8,'#2f6b3a'); }
+  }
+  /* dekorasi: karpet dan label ruang */
+  R(g,14*T+4,18*T+6,56,22,'#8a2f2a'); R(g,14*T+8,18*T+10,48,14,'#2f6b3a');
+  g.font='bold 8px monospace'; g.textAlign='center';
+  [['TOILET',4,11],['GUDANG',12,11],['KANTOR',25,11],['NORTH STAR MART',14.9,20.6],['AREA BELAKANG',10.5,4.6]].forEach(([t,x,y])=>{ const w=t.length*5+6; R(g,x*T+16-w/2,y*T-9,w,11,'#21161c'); g.fillStyle='#ffd36b'; g.fillText(t,x*T+16,y*T); });
+})();
+function drawObj(g,o){
+  const x=o.x*T,y=o.y*T,w=o.w*T,h=o.h*T,t=clockT;
+  const shadow=()=>R(g,x+2,y+h-4,w-2,5,'rgba(0,0,0,.25)');
+  const counter=()=>{ R(g,x,y+4,w,28,'#7a4a2c'); R(g,x,y+2,w,10,'#b9804a'); R(g,x,y+24,w,3,'#5a321c'); };
+  switch(o.id){
+  case 'rakA': case 'rakB': case 'rakC': case 'rack': {
+    shadow(); R(g,x,y-10,w,42,'#5b4636'); 
+    const cols=o.id==='rakA'?['#e8b13a','#d95a3a','#e8d37a']:o.id==='rakB'?['#b7c0c9','#c24a44','#5b8fc2']:o.id==='rakC'?['#c9302c','#2f8a4a','#f2e6c8']:['#b08a5a','#9a754a','#c29d6c'];
+    for(let s=0;s<2;s++){ R(g,x+2,y+6+s*17,w-4,4,'#d9c3a0'); for(let i=0;i<o.w*3;i++) R(g,x+4+i*10,y-6+s*17+(i%3),8,12-(i%3),cols[(i+s)%3]); }
+    R(g,x,y-12,w,3,'#8a6a50'); break; }
+  case 'battery': shadow(); R(g,x+3,y-6,26,38,'#44505e'); for(let i=0;i<9;i++) R(g,x+6+(i%3)*8,y-2+Math.floor(i/3)*11,5,9,'#e0b83a'), R(g,x+7+(i%3)*8,y-4+Math.floor(i/3)*11,3,2,'#ddd'); break;
+  case 'cooler': R(g,x,y-8,w,h+8,'#44606e'); for(let i=0;i<o.h;i++){ R(g,x+5,y+i*32-2,22,28,'#bfeaf5'); for(let k=0;k<3;k++) R(g,x+8+k*6,y+i*32+8,4,14,['#d33','#3a6','#e93'][(i+k)%3]); R(g,x+5,y+i*32+22,22,2,'#35505c'); R(g,x+25,y+i*32+4,2,14,'#eee'); } break;
+  case 'note': counter(); R(g,x+9,y,14,11,'#f7f1dc'); R(g,x+11,y+3,10,1,'#555'); R(g,x+11,y+6,8,1,'#555'); R(g,x+15,y-1,3,3,'#c33'); break;
+  case 'under': counter(); R(g,x+4,y+12,24,13,'#23140c'); if(S&&!S.inv.flashlight){ R(g,x+9,y+18,11,4,'#999'); R(g,x+20,y+17,4,6,'#ffe27a'); } break;
+  case 'cctv': counter(); R(g,x+5,y-11,22,17,'#333'); R(g,x+7,y-9,18,12,S&&S.act===4?'#111':S&&S.act===3&&!S.done.cctv&&(t*8|0)%2?'#cfe':'#2f5b45'); R(g,x+13,y+6,6,3,'#222'); break;
+  case 'register': counter(); R(g,x+5,y-6,22,14,'#cfc8b8'); R(g,x+8,y-12,16,7,'#444'); if(!S||S.act<4) R(g,x+10,y-10,12,3,'#6f6'); for(let i=0;i<6;i++) R(g,x+8+(i%3)*6,y-3+(i>>1>1?4:(i/3|0)*4),4,3,'#666'); break;
+  case 'phone': counter(); R(g,x+8,y,16,9,'#b33'); R(g,x+6,y-4,20,4,'#d44'); if(S&&S.act===3&&S.done.cctv&&!S.done.phonecall&&(t*10|0)%2){ R(g,x+4,y-10,3,4,'#ff0'); R(g,x+25,y-10,3,4,'#ff0'); } break;
+  case 'jar': counter(); R(g,x+9,y-10,14,18,'rgba(200,235,255,.7)'); R(g,x+9,y-13,14,4,'#c33'); for(let i=0;i<8;i++) R(g,x+11+(i%3)*4,y-5+(i/3|0)*4,3,3,['#e33','#fff','#3a3'][i%3]); break;
+  case 'radio': shadow(); counter(); R(g,x+4,y-6,24,14,'#8a3a2a'); R(g,x+7,y-3,8,8,'#e8d9b0'); R(g,x+19,y-2,6,3,'#ffd36b'); R(g,x+23,y-14,1,8,'#ddd');
+    if(S&&S.act<4){ const k=(t*1.5)%1; g.fillStyle=`rgba(255,235,170,${1-k})`; g.font='10px monospace'; g.fillText('♪',x+22+Math.sin(t*3)*4,y-10-k*16); } break;
+  case 'bed': R(g,x+3,y+14,26,16,'#8a3a4a'); R(g,x+6,y+17,20,10,'#d98a8a'); break;
+  case 'bowl': R(g,x+8,y+16,16,9,'#3a7ac2'); R(g,x+10,y+15,12,3,S&&S.done.feed?'#a5713a':'#1d3d66'); break;
+  case 'machine': shadow(); R(g,x+2,y-6,28,h+4,'#8c8f99'); R(g,x+6,y,20,14,'#2a2d36'); R(g,x+9,y+3,4,3,'#f55'); R(g,x+17,y+3,4,3,'#5f5'); R(g,x+10,y+18,12,12,'#eee'); R(g,x+6,y+36,20,18,'#6b3f2a'); R(g,x+11,y+42,10,9,'#eee');
+    if(S&&S.act<4) for(let i=0;i<4;i++){ const k=(t*.6+i*.25)%1; R(g,x+12+Math.sin(k*6+i)*4+i*2,y+16-k*28,3,3,`rgba(255,255,255,${.7*(1-k)})`); } break;
+  case 'bin': shadow(); R(g,x+7,y+6,18,24,'#566b58'); R(g,x+5,y+3,22,5,'#6f8a72'); if(S&&trashActive()&&!S.carry) R(g,x+10,y-4,12,9,'#1d1d22'); break;
+  case 'heater': R(g,x+4,y+4,24,26,'#666'); for(let i=0;i<4;i++) R(g,x+7+i*5,y+8,3,18,!S||S.act<4?`rgb(255,${110+Math.sin(t*4+i)*30|0},40)`:'#333'); break;
+  case 'tree': R(g,x+13,y+22,6,9,'#5a3d2a'); for(let i=0;i<4;i++) R(g,x+12-i*3,y-12+i*9,8+i*6,10,'#1f6b3c'); R(g,x+13,y-18,6,6,'#ffe05a'); for(let i=0;i<9;i++) R(g,x+9+(i*7)%15,y-4+i*3,3,3,((t*2|0)+i)%3?'#e33':'#ffd36b'); break;
+  case 'stall': R(g,x,y-10,w,42,'#5d8a8c'); R(g,x+3,y-6,26,36,'#7fb0b0'); R(g,x+23,y+10,3,5,'#eee'); R(g,x+3,y+26,26,4,'#25383a'); break;
+  case 'sink': R(g,x+4,y+8,24,18,'#eef'); R(g,x+9,y+13,14,8,'#9bc'); R(g,x+14,y+3,4,9,'#999'); R(g,x+6,y-14,20,15,'#bfe3ee'); break;
+  case 'boxes': shadow(); [[2,8],[34,8],[18,-10]].forEach(([a,b])=>{ R(g,x+a,y+b,28,22,'#b58a52'); R(g,x+a+11,y+b,6,22,'#d9bd86'); R(g,x+a,y+b+20,28,2,'#7a5a32'); }); break;
+  case 'catfood': shadow(); R(g,x+7,y+2,18,28,'#e88a3a'); R(g,x+10,y+10,12,9,'#fff'); R(g,x+12,y+13,6,3,'#46a'); R(g,x+18,y+12,3,5,'#46a'); break;
+  case 'panel': R(g,x+4,y-12,24,34,'#9aa0a8'); R(g,x+8,y-8,16,26,'#555c66'); for(let i=0;i<4;i++) R(g,x+10,y-5+i*6,12,3,i===2&&S&&S.act===4&&!S.flags.fuseIn?'#111':'#e0b83a'); R(g,x+13,y+24,6,8,'#666'); break;
+  case 'bucket': R(g,x+8,y+14,16,14,'#e0c23a'); R(g,x+19,y-8,3,26,'#8a5a38'); R(g,x+16,y+14,10,5,'#ddd'); break;
+  case 'crates': shadow(); for(let i=0;i<o.h;i++){ R(g,x+3,y+i*30,26,26,'#6a8595'); R(g,x+6,y+i*30+3,20,4,'#e8f8ff'); R(g,x+14,y+i*30+8,4,16,'#4d6676'); } break;
+  case 'table': shadow(); R(g,x+2,y+6,28,14,'#c7d2da'); R(g,x+4,y+20,3,11,'#667'); R(g,x+25,y+20,3,11,'#667'); if(S&&S.flags.bait){ R(g,x+9,y+7,14,11,'#f7f1dc'); R(g,x+11,y+10,10,1,'#a22'); R(g,x+11,y+13,10,1,'#a22'); } break;
+  case 'desk': shadow(); R(g,x,y+4,w,26,'#6b4128'); R(g,x,y+2,w,8,'#a06a40'); R(g,x+36,y+13,22,13,'#4a2c1a'); R(g,x+44,y+18,6,3,'#d9a441'); R(g,x+10,y-4,14,10,'#eee'); break;
+  case 'cb': shadow(); R(g,x+3,y+12,26,18,'#6b4128'); R(g,x+4,y,24,14,'#2c3038'); R(g,x+7,y+3,10,5,S&&S.flags.police?'#6f6':'#243'); R(g,x+21,y+4,4,4,'#c33'); R(g,x+25,y-14,2,14,'#bbb'); break;
+  case 'locker': shadow(); R(g,x+4,y-14,24,44,'#5c7a68'); R(g,x+15,y-14,2,44,'#34493d'); R(g,x+11,y+6,3,6,'#eee'); R(g,x+19,y+6,3,6,'#eee'); break;
+  case 'gas': shadow(); if(!S||!S.inv.gas){ R(g,x+7,y+6,19,24,'#c4352c'); R(g,x+9,y+2,8,5,'#a22'); R(g,x+20,y+1,4,7,'#222'); R(g,x+10,y+14,13,3,'#fbb'); } else R(g,x+5,y+28,22,3,'#667'); break;
+  case 'dumpster': shadow(); R(g,x+2,y,w-4,30,'#2f5b4a'); R(g,x,y-5,w,9,'#3f7a62'); R(g,x+4,y-9,w-10,5,'#eef4ff'); R(g,x+10,y+10,4,16,'#1f3d32'); R(g,x+48,y+10,4,16,'#1f3d32'); break;
+  case 'car': shadow(); R(g,x+2,y+10,60,18,'#3d5a8a'); R(g,x+14,y-2,34,14,'#4a6aa0'); R(g,x+12,y-6,38,6,'#fff'); R(g,x+4,y+7,14,5,'#fff'); R(g,x+8,y+24,11,8,'#111'); R(g,x+45,y+24,11,8,'#111'); break;
+  case 'snowmobile': shadow(); R(g,x+4,y+22,56,5,'#222'); R(g,x+10,y+8,42,14,'#c4352c'); R(g,x+20,y+3,20,6,'#222'); R(g,x+46,y-2,4,11,'#888'); R(g,x+52,y+14,8,5,'#ffe27a'); break;
+  }
+}
+function drawPerson(g,x,y,p,dir,anim){
+  const step=Math.sin(anim*2)>0?2:0, side=dir[0];
+  R(g,x-9,y+3,18,4,'rgba(0,0,0,.3)');
+  R(g,x-6,y-4,5,9-step,p.legs); R(g,x+1,y-4,5,7+step,p.legs);
+  R(g,x-8,y-17,16,14,p.body); R(g,x-11,y-16,3,10,p.body); R(g,x+8,y-16,3,10,p.body); R(g,x-11,y-6,3,3,p.skin); R(g,x+8,y-6,3,3,p.skin);
+  if(p.apron&&dir[1]>=0) R(g,x-5,y-13,10,11,p.apron);
+  R(g,x-7,y-29,14,12,p.skin);
+  R(g,x-8,y-32,16,6,p.hair);
+  if(dir[1]<0) R(g,x-7,y-29,14,10,p.hair);
+  else if(side){ R(g,side<0?x+1:x-7,y-27,6,8,p.hair); R(g,x+side*4-1,y-24,2,3,'#222'); }
+  else { R(g,x-4,y-24,2,3,'#222'); R(g,x+2,y-24,2,3,'#222'); }
+  if(p.beard&&dir[1]>=0){ R(g,x-6,y-21,12,8,p.beard); R(g,x-3,y-13,6,3,p.beard); }
+  if(p.cap){ R(g,x-8,y-33,16,6,p.cap); R(g,x-8+side*5,y-28,16,2,p.cap); }
+  if(p.hood){ R(g,x-9,y-33,18,6,p.hood); R(g,x-9,y-28,3,10,p.hood); R(g,x+6,y-28,3,10,p.hood); }
+}
+function drawSanta(g,x,y,dir,anim){
+  const step=Math.sin(anim*2)>0?3:0, s=dir[0]||1;
+  R(g,x-15,y+4,30,5,'rgba(0,0,0,.35)');
+  R(g,x-s*21-8,y-24,17,22,'#5a4a2e'); R(g,x-s*21-4,y-29,9,6,'#7a6640');
+  R(g,x-10,y-6,8,13-step,'#17131a'); R(g,x+2,y-6,8,10+step,'#17131a');
+  R(g,x-14,y-28,28,24,'#7e2320'); R(g,x-14,y-8,28,4,'#bdb29a'); R(g,x-14,y-15,28,4,'#1b1414'); R(g,x-3,y-15,6,4,'#a58a3a'); R(g,x+4,y-25,5,6,'#5a1614');
+  R(g,x-18,y-26,5,16,'#6e1d1b'); R(g,x+13,y-26,5,16,'#6e1d1b'); R(g,x-18,y-11,5,5,'#1b1414'); R(g,x+13,y-11,5,5,'#1b1414');
+  R(g,x+s*18-2,y-34,3,32,'#6b4a30'); R(g,x+s*18+(s>0?0:-8),y-36,9,11,'#aab0ba'); R(g,x+s*18+(s>0?6:-8),y-36,3,11,'#e8edf5');
+  R(g,x-8,y-42,16,14,'#b08a72');
+  if(dir[1]>=0){ R(g,x-8,y-40,16,6,'#140c10'); R(g,x-5,y-37,2,1,'#ff5a4a'); R(g,x+3,y-37,2,1,'#ff5a4a'); R(g,x-10,y-33,20,10,'#cfc8b8'); R(g,x-7,y-24,14,6,'#cfc8b8'); R(g,x-4,y-27,6,5,'#8a7a60'); R(g,x-4,y-32,8,2,'#4a2a28'); }
+  else R(g,x-9,y-40,18,12,'#bdb6a6');
+  R(g,x-11,y-45,22,5,'#bdb29a'); R(g,x-9,y-52,17,8,'#7e2320'); R(g,x+5,y-55,9,6,'#7e2320'); R(g,x+12,y-52,6,6,'#cfc8b8');
+}
+function drawMochi(g){
+  const m=mochi,x=m.x,y=m.y,t=clockT, O='#e89a48',W='#fff3e0';
+  if(m.state==='sleep'){ const b=Math.sin(t*2)>0?1:0; R(g,x-10,y-3-b,19,11+b,O); R(g,x+1,y-6,10,9,O); R(g,x+2,y-8,3,3,O); R(g,x+8,y-8,3,3,O); R(g,x+3,y-2,3,1,'#422'); R(g,x+8,y-2,2,1,'#422'); R(g,x-11,y+4,9,3,W);
+    g.fillStyle='#fff'; g.font='8px monospace'; g.fillText('z',x+12,y-8-(t*5%8)); return; }
+  const hiss=m.state==='hiss', walk=m.path.length, k=walk&&Math.sin(t*14)>0?2:0;
+  R(g,x-8,y+5,16,3,'rgba(0,0,0,.3)');
+  R(g,x-8,y-4-(hiss?4:0),15,9,O); R(g,x-7,y+4,3,4-k,O); R(g,x+3,y+4,3,2+k,O);
+  R(g,x-12,y-(hiss?16:11),3,11,O); R(g,x-12,y-(hiss?18:13),3,3,W);
+  R(g,x+2,y-12,11,10,O); R(g,x+2,y-15,3,4,O); R(g,x+10,y-15,3,4,O); R(g,x+4,y-9,2,2,hiss?'#ff3':'#243'); R(g,x+9,y-9,2,2,hiss?'#ff3':'#243'); R(g,x+6,y-5,4,2,hiss?'#a22':W);
+}
+
+/* ===================== RENDER ===================== */
+const light=document.createElement('canvas'); light.width=480; light.height=320; const lg=light.getContext('2d');
+const snow=Array.from({length:150},()=>({x:Math.random()*480,y:Math.random()*320,v:14+Math.random()*30,s:Math.random()<.2?2:1}));
+function glow(g,x,y,r,c0,c1){ const gr=g.createRadialGradient(x,y,2,x,y,r); gr.addColorStop(0,c0); gr.addColorStop(1,c1); g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); }
+function render(){
+  if(mode==='menu'){ drawMenu(); return; }
+  if(mode==='ending'){ drawEnding(); return; }
+  if(!S) return;
+  const t=clockT;
+  let cx=clamp(player.x-240,0,MW*T-480), cy=clamp(player.y-176,0,MH*T-320);
+  cx=Math.round(cx); cy=Math.round(cy);
+  ctx.save();
+  if(SET.shake&&shake>0) ctx.translate(Math.random()*4-2|0,Math.random()*4-2|0);
+  ctx.translate(-cx,-cy);
+  ctx.drawImage(bg,0,0);
+  /* jendela bersalju */
+  MAP.windows.forEach(x=>{ const X=x*T,Y=19*T; R(ctx,X+3,Y+9,26,20,'#1d2b4d'); for(let i=0;i<5;i++) R(ctx,X+4+((i*11+x*7+t*6)%23),Y+10+((i*7+t*(9+i*2))%17),2,2,'#fff'); R(ctx,X+15,Y+9,2,20,'#c9a46a'); R(ctx,X+3,Y+27,26,3,'#eef4ff'); });
+  /* lampu natal */
+  for(let x=2;x<28;x++) for(let i=0;i<3;i++){ const col=['#ff4a3a','#5adf6a','#ffd34a'][(x*3+i)%3]; const on=S.act<4&&((t*1.6|0)+x+i)%4; R(ctx,x*T+4+i*11,11*T+12+(i%2)*3,3,4,on?col:'#4a3a3a'); }
+  if(!S.flags.officeOpen){ R(ctx,25*T,11*T-8,T,40,'#6a3c26'); R(ctx,25*T+4,11*T-3,24,30,'#7c4a30'); R(ctx,25*T+22,11*T+12,4,4,'#ffd36b'); }
+  if(S.flags.coldLocked){ R(ctx,17*T,8*T-6,T,38,'#8fa3b0'); R(ctx,17*T,8*T+10,T,6,'#344'); }
+  else R(ctx,17*T+12,8*T-10,8,10,'#b8d4e4');
+  S.stains.forEach(s=>{ const X=s.x*T,Y=s.y*T; ctx.globalAlpha=.35+s.amt*.65; if(s.type==='boot'){ R(ctx,X+7,Y+4,8,13,'#3a2a24'); R(ctx,X+7,Y+19,8,6,'#3a2a24'); R(ctx,X+18,Y+10,8,13,'#3a2a24'); R(ctx,X+18,Y+25,8,5,'#3a2a24'); } else { R(ctx,X+7,Y+10,18,12,'#6a4a30'); R(ctx,X+12,Y+6,9,20,'#6a4a30'); R(ctx,X+24,Y+22,4,3,'#6a4a30'); } ctx.globalAlpha=1; });
+  if(S.stains.length&&target&&target.id==='stain'){ const s=target.ref; R(ctx,s.x*T+4,s.y*T-3,24,4,'#000'); R(ctx,s.x*T+5,s.y*T-2,Math.round(22*(1-s.amt)),2,'#6f6'); }
+  if(S.act>=2){ R(ctx,9*T+18,3*T+6,6,9,'rgba(60,70,100,.5)'); R(ctx,10*T+6,2*T+10,6,9,'rgba(60,70,100,.5)'); R(ctx,11*T,3*T,6,9,'rgba(60,70,100,.5)'); }
+  const layer=[];
+  OBJ.forEach(o=>layer.push({y:(o.y+o.h)*T-(o.id==='bed'?30:0),f:()=>drawObj(ctx,o)}));
+  const gift=(x,y)=>layer.push({y:y*T+28,f:()=>{ const X=x*T,Y=y*T; R(ctx,X+6,Y+10,20,18,'#8a2420'); R(ctx,X+14,Y+10,4,18,'#2f6b3a'); R(ctx,X+9,Y+5,6,5,'#2f6b3a'); R(ctx,X+17,Y+5,6,5,'#2f6b3a'); }});
+  if(S.act===2&&S.flags.gift&&!S.done.gift) gift(13,18);
+  if(S.act===3&&S.done.calm&&!S.done.gift3) gift(20,15);
+  SCRAPS.forEach((s,i)=>{ if(!S.scraps[i]&&S.act>=s.act) layer.push({y:s.y*T+2,f:()=>{ const X=s.x*T,Y=s.y*T; R(ctx,X+11,Y+13,11,13,'#f4e8c4'); R(ctx,X+13,Y+16,7,1,'#933'); R(ctx,X+13,Y+20,6,1,'#933'); if(Math.sin(t*4+i)>.3){ R(ctx,X+23,Y+7,2,8,'#fff'); R(ctx,X+20,Y+10,8,2,'#fff'); } }}); });
+  custs.forEach(c=>layer.push({y:c.y,f:()=>drawPerson(ctx,c.x,c.y+4,CUST[c.id].pal,c.dir,c.state==='wait'?0:c.anim)}));
+  layer.push({y:mochi.y+2,f:()=>drawMochi(ctx)});
+  if(!player.hidden) layer.push({y:player.y+4,f:()=>{ drawPerson(ctx,player.x,player.y+3,{body:'#2f6b8a',hair:'#5a3420',skin:'#f0c098',legs:'#2a2a3a',apron:'#c43c32'},player.dir,player.moving?player.anim:0); const c=S.carry; if(c){ const X=player.x,Y=player.y-8; if(c.type==='box'){ R(ctx,X-9,Y-4,18,13,'#b58a52'); R(ctx,X-2,Y-4,4,13,'#d9bd86'); } else if(c.type==='trash') R(ctx,X+6,Y,12,13,'#1d1d22'); else if(c.type==='food') R(ctx,X+6,Y-2,9,12,'#e88a3a'); else { R(ctx,X+7,Y-2,8,9,'#fff'); R(ctx,X+9,Y-7,2,3,'rgba(255,255,255,.7)'); } } }});
+  if(santa) layer.push({y:santa.y+5,f:()=>drawSanta(ctx,santa.x,santa.y+2,santa.dir,santa.path.length?santa.anim:0)});
+  layer.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
+  if(player.hidden){ const X=player.x,Y=player.y-26-Math.sin(t*3)*2; R(ctx,X-9,Y,18,9,'#000'); R(ctx,X-6,Y+2,4,4,'#fff'); R(ctx,X+2,Y+2,4,4,'#fff'); }
+  if(S.act<4&&boxTask()&&S.carry&&S.carry.type==='box'){ const o=OBJ.find(k=>k.id===BOX[S.carry.kind][0]); R(ctx,o.x*T+o.w*16-3,o.y*T-28+Math.sin(t*6)*3,6,9,'#ffe05a'); }
+  /* salju luar ruangan */
+  snow.forEach(f=>{ const x=cx+f.x,y=cy+f.y; if(y<5*T||y>=20*T) R(ctx,x,y,f.s+1,f.s+1,'#fff'); });
+  ctx.restore();
+  /* pencahayaan */
+  const a4=S.act===4;
+  let dark=[0,.18,.28,.45,.95][S.act]; if(a4&&S.flags.fuseIn) dark=.72;
+  if(S.act===3&&Math.sin(t*23)*Math.sin(t*3.1)>.82) dark=.75;
+  lg.globalCompositeOperation='source-over'; lg.clearRect(0,0,480,320); lg.fillStyle=`rgba(6,8,28,${dark})`; lg.fillRect(0,0,480,320);
+  lg.globalCompositeOperation='destination-out';
+  const px=player.x-cx, py=player.y-cy-12;
+  const hole=(x,y,r,a)=>glow(lg,x,y,r,`rgba(0,0,0,${a})`,'rgba(0,0,0,0)');
+  if(!a4){ [[5,13],[13,15],[20,16],[26,14],[12,8],[4,8],[25,8],[14,21]].forEach(([x,y])=>hole(tc(x)-cx,tc(y)-cy,120,.8)); hole(px,py,70,.6); }
+  else {
+    hole(px,py,S.inv.flashlight?62:46,.92);
+    if(S.inv.flashlight&&!player.hidden){ const ang=Math.atan2(player.dir[1],player.dir[0]); const gr=lg.createRadialGradient(px,py,10,px,py,190); gr.addColorStop(0,'rgba(0,0,0,1)'); gr.addColorStop(1,'rgba(0,0,0,0)'); lg.fillStyle=gr; lg.beginPath(); lg.moveTo(px,py); lg.arc(px,py,190,ang-.5,ang+.5); lg.closePath(); lg.fill(); }
+    if(S.flags.fuseIn) [[12,8],[19,16],[25,8],[5,14]].forEach(([x,y])=>hole(tc(x)-cx,tc(y)-cy,90,.55));
+    hole(tc(14)-cx,tc(21)-cy,70,.4);
+    SCRAPS.forEach((s,i)=>{ if(!S.scraps[i]) hole(tc(s.x)-cx,tc(s.y)-cy,22,.7); });
+    if(santa) hole(santa.x-cx,santa.y-cy-24,34,.55);
+  }
+  ctx.drawImage(light,0,0);
+  if(!a4){ ctx.globalCompositeOperation='lighter'; [[20,16],[27,17],[2,18],[26,13]].forEach(([x,y])=>glow(ctx,tc(x)-cx,tc(y)-cy,80,`rgba(255,150,50,${S.act===3?.07:.14})`,'rgba(255,120,30,0)')); ctx.globalCompositeOperation='source-over'; }
+  if(santa){ const d=dist(santa.x,santa.y,player.x,player.y), k=santa.state==='MENGEJAR'?1:clamp(1-d/260,0,1); if(k>0){ const gr=ctx.createRadialGradient(240,160,110,240,160,290); gr.addColorStop(0,'rgba(120,0,0,0)'); gr.addColorStop(1,`rgba(140,0,0,${k*(.4+.15*Math.sin(t*7))})`); ctx.fillStyle=gr; ctx.fillRect(0,0,480,320); } }
+  if(player.hidden){ R(ctx,0,0,480,38,'rgba(0,0,0,.75)'); R(ctx,0,282,480,38,'rgba(0,0,0,.75)'); }
+}
+function storefront(g,t){
+  const gr=g.createLinearGradient(0,0,0,320); gr.addColorStop(0,'#0a0f2a'); gr.addColorStop(1,'#2a3560'); g.fillStyle=gr; g.fillRect(0,0,480,320);
+  for(let i=0;i<9;i++){ const x=i*62-20; for(let k=0;k<4;k++) R(g,x+15-k*6,120+k*22,12+k*12,24,'#10222a'); }
+  R(g,0,250,480,70,'#c5d4ea'); R(g,0,262,480,4,'#dfe9f8');
+  R(g,165,112,300,142,'#6a332a'); for(let y=120;y<250;y+=9) R(g,165,y,300,1,'#52261f');
+  R(g,155,98,320,18,'#3b2b33'); R(g,155,92,320,9,'#eef4ff');
+  R(g,230,118,170,24,'#1b3a2a'); g.fillStyle='#ffd36b'; g.font='bold 15px monospace'; g.textAlign='center'; g.fillText('NORTH STAR MART',315,135);
+  [[180,155,80,70],[370,155,80,70]].forEach(([x,y,w,h])=>{ R(g,x-3,y-3,w+6,h+6,'#d9a441'); R(g,x,y,w,h,'#ffc766'); R(g,x,y+44,w,4,'#9a6030'); for(let i=0;i<6;i++) R(g,x+6+i*12,y+30,8,14,['#c33','#385','#47a'][i%3]); R(g,x+w/2-1,y,3,h,'#a0702c'); R(g,x,y+h-5,w,5,'#eef4ff'); });
+  R(g,285,170,60,84,'#3b2418'); R(g,291,176,22,78,'#ffd98a'); R(g,317,176,22,78,'#ffd98a'); R(g,305,154,20,12,'#2f6b3a'); R(g,312,164,6,5,'#c33');
+  for(let i=0;i<30;i++) R(g,170+i*10,146+(i%3)*3,4,5,((t*2|0)+i)%3?['#f43','#5d6','#fd4'][i%3]:'#633');
+  R(g,412,206,16,8,'#e89a48'); R(g,422,200,9,9,'#e89a48'); R(g,422,197,3,4,'#e89a48'); R(g,428,197,3,4,'#e89a48');
+}
+const shade=document.createElement('canvas'); shade.width=90; shade.height=90;
+(function(){ const g=shade.getContext('2d'); drawSanta(g,45,72,[1,0],0); g.globalCompositeOperation='source-in'; g.fillStyle='#08060f'; g.fillRect(0,0,90,90); })();
+function drawMenu(){
+  const t=clockT; storefront(ctx,t);
+  const c=t%14; if(c<8){ const x=-30+c*70; ctx.drawImage(shade,Math.round(x-63),Math.round(177+Math.abs(Math.sin(t*4))*3),126,126); }
+  snow.forEach((f,i)=>R(ctx,f.x,f.y,f.s+(i%9===0?1:0),f.s,'#fff'));
+  ctx.textAlign='left';
+}
+function drawEnding(){
+  const t=endT, g=ctx;
+  if(endKind==='kabur'){
+    storefront(g,clockT); R(g,0,0,480,320,'rgba(5,8,30,.45)');
+    drawSanta(g,330,250,[-1,1],0);
+    const x=240-t*40; if(x>-80){ drawObj(g,{id:'snowmobile',x:x/32,y:222/32,w:2,h:1}); drawPerson(g,x+28,228,{body:'#2f6b8a',hair:'#5a3420',skin:'#f0c098',legs:'#2a2a3a'},[-1,0],0); R(g,x+36,214,8,7,'#e89a48'); }
+  } else if(endKind==='fajar'){
+    storefront(g,clockT); const a=Math.min(.45,t*.08); R(g,0,0,480,320,`rgba(255,150,90,${a})`);
+    R(g,30,215,110,35,'#223a6a'); R(g,55,195,55,22,'#dde'); R(g,45,245,18,10,'#111'); R(g,108,245,18,10,'#111'); const b=(t*5|0)%2; R(g,68,188,14,8,b?'#f33':'#600'); R(g,84,188,14,8,b?'#036':'#39f');
+    drawPerson(g,160,250,{body:'#2f6b8a',hair:'#5a3420',skin:'#f0c098',legs:'#2a2a3a'},[0,1],0); R(g,170,242,12,9,'#e89a48');
+  } else {
+    R(g,0,0,480,320,'#3a2430'); for(let i=0;i<480;i+=32) R(g,i,0,1,200,'#4a3040'); R(g,0,200,480,120,'#8a5a38');
+    R(g,40,50,120,190,'#8fa3b0'); R(g,48,58,104,174,'#a9bcc8'); R(g,40,130,120,14,'#3a4a55'); R(g,88,126,24,22,'#d9a441'); for(let i=0;i<30;i++) R(g,50+(i*37)%100,60+(i*53)%60,3,3,'#eef8ff');
+    R(g,290,40,130,90,'#d9a441'); R(g,295,45,120,80,'#f6a96a'); R(g,330,90,50,35,'#ffe39a'); for(let i=0;i<20;i++) R(g,297+(i*31)%115,46+((i*17+t*14)%76),2,2,'#fff');
+    glow(g,250,220,130,'rgba(255,180,80,.35)','rgba(255,180,80,0)');
+    drawPerson(g,250,238,{body:'#2f6b8a',hair:'#5a3420',skin:'#f0c098',legs:'#2a2a3a',apron:'#c43c32'},[0,1],0);
+    R(g,290,226,12,14,'#eee'); for(let i=0;i<4;i++){ const k=(t*.6+i*.25)%1; R(g,294+Math.sin(k*7)*3,224-k*30,3,3,`rgba(255,255,255,${1-k})`); }
+    R(g,200,232,26,13,'#e89a48'); R(g,217,224,14,12,'#e89a48'); R(g,218,220,4,5,'#e89a48'); R(g,227,220,4,5,'#e89a48');
+  }
+  snow.forEach(f=>{ if(endKind!=='natal') R(g,f.x,f.y,f.s,f.s,'#fff'); });
+}
+
+/* ===================== GAME LOOP ===================== */
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(.05,Math.max(0,(now-last)/1000)); last=now;
+  snow.forEach(f=>{ f.y+=f.v*dt; f.x+=(10+Math.sin(clockT+f.v)*12)*dt; if(f.y>320){ f.y=-3; f.x=Math.random()*480; } if(f.x>480) f.x-=480; if(f.x<0) f.x+=480; });
+  update(dt); render(); updateHud(); updateAudio(); syncTouch();
+  requestAnimationFrame(loop);
+}
+fit(); showMenu(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>
